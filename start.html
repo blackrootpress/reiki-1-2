@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reiki courses | Branchlight Reiki</title>
+<style>body{margin:0;padding:15vh 24px;background:#2c2c2e;color:#ebebe6;font:19px/1.55 "Courier New",Courier,monospace}a{color:#bde338}</style>
+<!-- Sends learners to the right level. The courses page is embedded in Wix, where it can't see saved progress; this page can. -->
+<script>
+(function(){
+  function read(k){try{return JSON.parse(localStorage.getItem(k)||"null")||{};}catch(e){return {};}}
+  var a=read("reiki-course-l1-v1"),b=read("reiki-course-l2-v1"),open=false;
+  try{open=localStorage.getItem("reiki-l2-open")==="1";}catch(e){}
+  var two=open||(b.v||[]).length||(b.log||[]).length||a.best>=80;
+  location.replace(two?"reiki-level-2.html":"reiki-level-1.html");
+})();
+</script>
+</head>
+<body><p>Opening your course. If nothing happens, <a href="reiki-level-1.html">go to Reiki Level 1</a>.</p></body>
+</html>

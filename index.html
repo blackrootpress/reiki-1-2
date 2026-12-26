@@ -32,14 +32,6 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 .btn.second{background:var(--bone)}
 .btn.second:hover{background:var(--lime)}
 
-.top{background:var(--black)}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 32px;padding:20px 0 16px}
-.top a{color:var(--bone);text-decoration:none}
-.top a:hover{color:var(--lime)}
-.brand{font-size:23px;font-weight:700;letter-spacing:-.03em}
-.top nav{display:flex;flex-wrap:wrap;gap:2px 28px;font-size:17px}
-.top nav a{padding:6px 0}
-.top [aria-current]{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:2px;text-underline-offset:6px}
 
 .photo-bg{position:absolute;left:50%;width:var(--pw);height:calc(var(--pw)*1.3279);
   margin-left:calc(var(--pw)*-.516);background:url(tree.webp) 0 0/100% 100% no-repeat}
@@ -58,6 +50,7 @@ h1{font-size:clamp(41px,8vw,92px);line-height:.95;font-weight:700;letter-spacing
 .level p{margin-top:18px}
 .level .state{color:var(--lime);font-weight:700}
 .start{margin-top:36px}
+.resume{margin-top:14px;color:var(--ash);font-size:17px}
 .again{display:inline-block;margin:14px 0 0 24px;color:var(--bone);text-underline-offset:4px}
 .again:hover{color:var(--lime)}
 [hidden]{display:none!important}
@@ -128,16 +121,6 @@ footer .btn{margin-top:28px}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="https://www.branchlight.net/">Branchlight Reiki</a>
-    <nav aria-label="Site">
-      <a href="https://www.branchlight.net/">Home</a>
-      <a href="./" aria-current="page">Courses</a>
-      <a href="https://www.branchlight.net/book-online">Book Online</a>
-    </nav>
-  </div>
-</header>
 <p class="beta"><span class="wrap">Reiki Levels 1 and 2 are free while they're in beta.</span></p>
 <main>
   <section class="hero">
@@ -159,7 +142,8 @@ footer .btn{margin-top:28px}
         <p class="state" id="l2state">Opens when you finish Level 1.</p>
       </article>
     </div>
-    <p class="start"><a class="btn" id="go" href="reiki-level-1.html">Get started</a> <a class="again" id="again" href="reiki-level-1.html" hidden>Go back to Level 1</a></p>
+    <p class="start"><a class="btn" id="go" href="start.html" target="_top">Get started</a> <a class="again" id="again" href="reiki-level-1.html" target="_top" hidden>Go back to Level 1</a></p>
+    <p class="resume">Already started? The button takes you back to where you left off.</p>
   </section>
 </main>
 <div class="below">
@@ -187,13 +171,13 @@ footer .btn{margin-top:28px}
     </section>
     <h2>Part of Branchlight Reiki</h2>
     <p>Reiki beyond the binary. Meet Luke, book a session, or read the Reiki zines on the homepage.</p>
-    <a class="btn second" href="https://www.branchlight.net/">Back to Branchlight</a>
+    <a class="btn second" href="https://www.branchlight.net/" target="_top">Back to Branchlight</a>
     <section class="contact">
       <h2>Questions? Contact Luke</h2>
-      <p><a href="mailto:luke@branchlight.net">luke@branchlight.net</a></p>
+      <p><a href="mailto:luke@branchlight.net" target="_top">luke@branchlight.net</a></p>
     </section>
     <p class="fine">These courses are educational and do not replace medical care. Lessons and knowledge quizzes are available online; attunement arrangements are described within the courses. Progress on the free courses saves in your browser, and you can carry it to another device with a resume code.</p>
-    <p class="fine">© 2026 Branchlight: Reiki &amp; Spiritual Education. All rights reserved. Dedicated to inclusive spiritual growth. Luke also runs <a href="https://www.theblackrootpress.com/">The Black Root Press</a>.</p>
+    <p class="fine">© 2026 Branchlight: Reiki &amp; Spiritual Education. All rights reserved. Dedicated to inclusive spiritual growth. Luke also runs <a href="https://www.theblackrootpress.com/" target="_blank" rel="noopener">The Black Root Press</a>.</p>
   </footer>
 </div>
 <script>
@@ -204,7 +188,7 @@ footer .btn{margin-top:28px}
   try{open=localStorage.getItem("reiki-l2-open")==="1";}catch(e){}
   var began=((b.v||[]).length||(b.log||[]).length)>0;
   if(open||began||a.best>=80){
-    go.href="reiki-level-2.html";go.textContent=began?"Continue Level 2":"Start Level 2";
+    go.textContent=began?"Continue Level 2":"Start Level 2";
     st.textContent=began?((b.v||[]).length+" of 15 lessons complete."):"Level 2 is open.";
     document.getElementById("again").hidden=false;
   }else if((a.v||[]).length){go.textContent="Continue Level 1";}

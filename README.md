@@ -7,6 +7,7 @@ Self-paced Reiki Level 1 and Level 2 courses by Luke Allis, hosted on GitHub Pag
 
 ## Files
 - `index.html`: course landing page, with the beta note, donations and companion zines
+- `start.html`: sends learners to the right level. The landing page is also embedded on https://www.branchlight.net/courses, where browsers hide saved progress, so its button goes through this page
 - `reiki-level-1.html`: Level 1
 - `reiki-level-2.html`: Level 2
 - `tree.webp`, `tree-lit.webp`: Luke's tree photo, for the landing page and the lesson banners
