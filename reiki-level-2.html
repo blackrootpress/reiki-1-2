@@ -4,26 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reiki Level 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#faf7f2; --card:#ffffff; --ink:#2b2438; --muted:#6b6478; --line:#ebe5dc;
-  --ok:#1d7a4c; --bad:#b0322e;
+  color-scheme:dark;
+  --f:"Courier Prime","Courier New",Courier,monospace;
+  --bg:#2c2c2e; --card:#0c0c0d; --plate:#1b1b1d; --ink:#ebebe6; --muted:#c9c9c4; --line:#4b4b4e;
+  --black:#0c0c0d; --lime:#bde338; --blue:#5bcefa;
+  --ok:#7fdca6; --bad:#ff9c93;
   --rainbow:linear-gradient(90deg,#d64541,#f08a24,#f4b400,#2fa36b,#2e86de,#3c4fc6,#9b3fb5);
   /* current lesson's chakra color, set by script */
-  --c:#d64541; --c-deep:#a8322f; --c-soft:#fbe9e8;
+  --c:#d64541; --c-deep:#f0928f; --c-soft:#35201f; --climb:100%;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Times New Roman",serif;display:flex;flex-direction:column}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--f);display:flex;flex-direction:column}
 header{background:var(--ink);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;position:relative}
-header h1{font-size:19px;margin:0;font-weight:normal;letter-spacing:.4px}
-header h1 small{font:12px system-ui,sans-serif;opacity:.7;margin-left:8px;letter-spacing:1px;text-transform:uppercase}
-header .prog{margin-left:auto;font:13px/1 system-ui,sans-serif;opacity:.9}
+header h1{font-size:19px;margin:0;font-weight:normal}
+header h1 small{font:12px var(--f);opacity:.7;margin-left:8px;}
+header .prog{margin-left:auto;font:13px/1 var(--f);opacity:.9}
 .track{height:6px;background:#e9e3ef;position:relative}
 .track .fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--rainbow);background-size:100vw 100%;transition:width .4s}
-#menuBtn{display:none;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:6px 10px;font:14px system-ui,sans-serif;cursor:pointer}
+#menuBtn{display:none;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:3px;padding:6px 10px;font:14px var(--f);cursor:pointer}
 .wrap{flex:1;display:flex;min-height:0}
-nav{width:290px;background:#fff;border-right:1px solid var(--line);overflow-y:auto;padding:12px 0;font:15px/1.35 system-ui,sans-serif}
+nav{width:290px;background:var(--card);border-right:1px solid var(--line);overflow-y:auto;padding:12px 0;font:15px/1.35 var(--f)}
 nav button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-left:4px solid transparent;padding:10px 18px 10px 14px;color:var(--ink);cursor:pointer;font:inherit}
 nav button:hover{background:var(--soft)}
 nav button.active{background:var(--soft);font-weight:600;border-left-color:var(--col)}
@@ -31,12 +37,12 @@ nav button:disabled{color:#aaa;cursor:not-allowed}
 nav .dot{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--col);margin-top:1px;font-size:11px;display:flex;align-items:center;justify-content:center;color:#fff}
 nav .done .dot{background:var(--col)}
 main{flex:1;overflow-y:auto;padding:32px 20px 40px}
-article{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:34px 40px}
+article{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:3px;padding:34px 40px}
 article h2{color:var(--c-deep);margin:0 0 6px;font-size:30px;font-weight:normal}
-article .kicker{font:12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:var(--c-deep);margin-bottom:4px}
+article .kicker{font:12px var(--f);color:var(--c-deep);margin-bottom:4px}
 article h3{margin:28px 0 6px;font-size:19px}
 article a{color:var(--c-deep)}
-.callout{background:var(--c-soft);border-left:4px solid var(--c);padding:12px 16px;border-radius:6px;margin:18px 0}
+.callout{background:var(--c-soft);border-left:4px solid var(--c);padding:12px 16px;border-radius:3px;margin:18px 0}
 .callout.warn{background:#fdf3dc;border-color:#f4b400}
 .principles{list-style:none;padding:0;margin:16px 0}
 .principles li{padding:10px 14px;border-bottom:1px solid var(--line);font-style:italic}
@@ -45,37 +51,37 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 th{background:var(--c-soft)}
 .fig{margin:22px 0;text-align:center}
 .fig svg{width:100%;height:auto;display:block}
-.fig figcaption{font:14px system-ui,sans-serif;color:var(--muted);margin-top:8px}
+.fig figcaption{font:14px var(--f);color:var(--muted);margin-top:8px}
 .principles li:nth-child(1){border-left:4px solid #d64541}.principles li:nth-child(2){border-left:4px solid #f08a24}.principles li:nth-child(3){border-left:4px solid #f4b400}.principles li:nth-child(4){border-left:4px solid #2fa36b}.principles li:nth-child(5){border-left:4px solid #3c4fc6}
 .chakra{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .footer-nav{max-width:760px;margin:20px auto 0;display:flex;justify-content:space-between;gap:12px}
-.btn{display:inline-block;background:var(--c-deep);color:#fff!important;border:0;border-radius:8px;padding:11px 22px;font:15px system-ui,sans-serif;cursor:pointer;text-decoration:none}
-.btn.secondary{background:#fff;color:var(--c-deep)!important;border:1px solid var(--c-deep)}
+.btn{display:inline-block;background:var(--c-deep);color:#fff!important;border:0;border-radius:3px;padding:11px 22px;font:15px var(--f);cursor:pointer;text-decoration:none}
+.btn.secondary{background:var(--card);color:var(--c-deep)!important;border:1px solid var(--c-deep)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-.rainbow-rule{height:4px;border:0;border-radius:2px;background:var(--rainbow);margin:26px 0}
-.teacher{display:flex;gap:16px;align-items:center;background:var(--c-soft);border-radius:10px;padding:16px 18px;margin:18px 0}
+.rainbow-rule{height:4px;border:0;border-radius:3px;background:var(--rainbow);margin:26px 0}
+.teacher{display:flex;gap:16px;align-items:center;background:var(--c-soft);border-radius:3px;padding:16px 18px;margin:18px 0}
 .teacher .badge{flex:0 0 54px;height:54px;border-radius:50%;background:var(--rainbow);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px}
 .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
 .steps li{counter-increment:s;position:relative;padding:4px 0 14px 46px}
-.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;color:#fff;font:600 15px/32px system-ui,sans-serif;text-align:center;background:var(--sc,#888)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;color:#fff;font:600 15px/32px var(--f);text-align:center;background:var(--sc,#888)}
 .steps li:nth-child(1){--sc:#d64541}.steps li:nth-child(2){--sc:#2fa36b}.steps li:nth-child(3){--sc:#3c4fc6}
 .steps .btn{margin-top:8px;margin-right:8px}
 .paybox{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:8px}
-.paybox img{width:150px;height:150px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.paybox .addr{font:14px system-ui,sans-serif;color:var(--muted)}
+.paybox img{width:150px;height:150px;border:1px solid var(--line);border-radius:3px;background:var(--card)}
+.paybox .addr{font:14px var(--f);color:var(--muted)}
 .paybox .addr strong{color:var(--ink)}
-.q{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.q{border:1px solid var(--line);border-radius:3px;padding:16px 18px;margin:16px 0}
 .q p{margin:0 0 10px;font-weight:600}
-.q label{display:block;padding:7px 10px;border-radius:6px;cursor:pointer;font-size:16px}
+.q label{display:block;padding:7px 10px;border-radius:3px;cursor:pointer;font-size:16px}
 .q label:hover{background:var(--c-soft)}
 .q.right{border-color:var(--ok)} .q.wrong{border-color:var(--bad)}
-.q .fb{font:14px system-ui,sans-serif;margin-top:8px}
+.q .fb{font:14px var(--f);margin-top:8px}
 .q.right .fb{color:var(--ok)} .q.wrong .fb{color:var(--bad)}
-.result{padding:20px;border-radius:10px;margin-top:20px}
+.result{padding:20px;border-radius:3px;margin-top:20px}
 .result.fail{background:#f9e6e5;color:var(--bad);text-align:center;font-size:19px}
-.cert{text-align:center;border-radius:12px;padding:26px 20px;background:#fff;border:2px solid transparent;background-image:linear-gradient(#fff,#fff),var(--rainbow);background-origin:border-box;background-clip:padding-box,border-box}
+.cert{text-align:center;border-radius:3px;padding:26px 20px;background:var(--card);border:2px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--rainbow);background-origin:border-box;background-clip:padding-box,border-box}
 .cert .big{font-size:26px;color:var(--ink);margin:4px 0}
-.cert .meta{font:14px system-ui,sans-serif;color:var(--muted)}
+.cert .meta{font:14px var(--f);color:var(--muted)}
 @media (max-width:820px){
   #menuBtn{display:block}
   nav{position:fixed;top:58px;bottom:0;left:0;z-index:5;transform:translateX(-100%);transition:transform .2s;box-shadow:2px 0 12px rgba(0,0,0,.15)}
@@ -108,43 +114,43 @@ th{background:var(--c-soft)}
 .rkfig .hand.under .pad,.rkfig .hand.under .jt{fill-opacity:.55;stroke-opacity:.8;stroke-dasharray:1.5 2.5}
 .rkfig .hand.under .glow{opacity:.16}
 .rkfig .badge circle{fill:#2b2438}
-.rkfig .badge text{fill:#fff;font:700 12px system-ui,sans-serif}
+.rkfig .badge text{fill:#fff;font:700 12px var(--f)}
 .rkfig .sweep{fill:none;stroke:#2e86de;stroke-width:2.2;stroke-dasharray:6 5;stroke-linecap:round}
 .rkfig .sweep-h{fill:none;stroke:#2e86de;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.fig-key{display:flex;flex-wrap:wrap;gap:6px 18px;font:13px system-ui,sans-serif;color:var(--muted);margin:8px 0 14px}
+.fig-key{display:flex;flex-wrap:wrap;gap:6px 18px;font:13px var(--f);color:var(--muted);margin:8px 0 14px}
 .fig-key span{display:inline-flex;align-items:center;gap:6px}
-.fig-key i{display:inline-block;width:20px;height:12px;border-radius:6px;background:#f0dab8;border:1.3px solid #946338;box-shadow:0 0 0 3px rgba(242,107,58,.3)}
+.fig-key i{display:inline-block;width:20px;height:12px;border-radius:3px;background:#f0dab8;border:1.3px solid #946338;box-shadow:0 0 0 3px rgba(242,107,58,.3)}
 .fig-key i.hv{background:rgba(242,107,58,.14);border:1.6px dashed #b8431a;box-shadow:none}
 .fig-key i.un{background:rgba(240,218,184,.55);border:1.3px dotted #946338;box-shadow:0 0 0 3px rgba(242,107,58,.15)}
 .pos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:16px 0}
-.pos{margin:0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.pos{margin:0;border:1px solid var(--line);border-radius:3px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
 .pos .pfig{background:#fdfbf8;border-bottom:1px solid var(--line);padding:6px 10px 0;display:flex;justify-content:center}
 .pos .pfig svg{max-width:220px;max-height:230px}
-.pos figcaption{padding:10px 14px 14px;font:14.5px/1.5 system-ui,sans-serif}
+.pos figcaption{padding:10px 14px 14px;font:14.5px/1.5 var(--f)}
 .pos figcaption strong{display:block;font-size:16px;margin-bottom:2px}
-.pos .where{display:inline-block;font-size:12px;letter-spacing:.3px;color:var(--c-deep);background:var(--c-soft);border-radius:999px;padding:1px 9px;margin:2px 0 6px}
+.pos .where{display:inline-block;font-size:12px;color:var(--c-deep);background:var(--c-soft);border-radius:999px;padding:1px 9px;margin:2px 0 6px}
 .pos .hv-tag{display:inline-block;font-size:12px;color:#8a3a12;background:#fbe7dc;border-radius:999px;padding:1px 9px;margin:2px 0 6px 4px}
 .pos p{margin:4px 0}
 .pos .sym{color:var(--muted)}
 .pos .sym b{color:var(--ink);font-weight:600}
 .pos .trad{color:var(--muted);font-size:13px}
-.pos .red{background:#fde8e6;color:#8e231d;border-radius:8px;padding:6px 8px;font-size:13px}
+.pos .red{background:#fde8e6;color:#8e231d;border-radius:3px;padding:6px 8px;font-size:13px}
 .pos .pg{font-size:12px;color:var(--muted)}
-.part-h{font:600 13px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--c-deep);margin:22px 0 0}
-.obj{background:var(--c-soft);border-radius:10px;padding:12px 18px;margin:18px 0}
-.obj-h{font:600 12px system-ui,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--c-deep);margin:0 0 4px}
+.part-h{font:600 13px var(--f);color:var(--c-deep);margin:22px 0 0}
+.obj{background:var(--c-soft);border-radius:3px;padding:12px 18px;margin:18px 0}
+.obj-h{font:600 12px var(--f);color:var(--c-deep);margin:0 0 4px}
 .obj ul{margin:4px 0;padding-left:20px}
-.practice{border:2px dashed var(--c);border-radius:10px;padding:12px 18px;margin:24px 0}
+.practice{border:2px dashed var(--c);border-radius:3px;padding:12px 18px;margin:24px 0}
 .practice p{margin:6px 0}
-.script{border-left:4px solid var(--c);background:#faf8f5;padding:12px 16px;border-radius:6px;font-style:italic;margin:12px 0}
+.script{border-left:4px solid var(--c);background:#faf8f5;padding:12px 16px;border-radius:3px;font-style:italic;margin:12px 0}
 .flow{counter-reset:f;list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.flow li{counter-increment:f;background:var(--c-soft);border-radius:999px;padding:6px 14px 6px 8px;font:14px system-ui,sans-serif}
-.flow li::before{content:counter(f);display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--c-deep);color:#fff;text-align:center;font:600 12px/22px system-ui,sans-serif;margin-right:8px}
-.ck{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:12px 16px;margin:18px 0;font:15px system-ui,sans-serif}
-.ck-h{font:600 12px system-ui,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--c-deep);margin:0}
+.flow li{counter-increment:f;background:var(--c-soft);border-radius:999px;padding:6px 14px 6px 8px;font:14px var(--f)}
+.flow li::before{content:counter(f);display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--c-deep);color:#fff;text-align:center;font:600 12px/22px var(--f);margin-right:8px}
+.ck{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:3px;padding:12px 16px;margin:18px 0;font:15px var(--f)}
+.ck-h{font:600 12px var(--f);color:var(--c-deep);margin:0}
 .ck-q{font-weight:600;margin:4px 0 10px}
 .ck-opts{display:flex;flex-direction:column;gap:6px}
-.ck-opts button{text-align:left;background:#fff;border:1px solid #c9c1d3;border-radius:8px;padding:9px 12px;font:15px system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.ck-opts button{text-align:left;background:var(--card);border:1px solid #c9c1d3;border-radius:3px;padding:9px 12px;font:15px var(--f);color:var(--ink);cursor:pointer}
 .ck-opts button:hover:not(:disabled){background:var(--c-soft)}
 .ck-opts button.pick-ok{border-color:var(--ok);background:#e6f4ec}
 .ck-opts button.pick-bad{border-color:var(--bad);background:#fbeceb}
@@ -154,31 +160,31 @@ th{background:var(--c-soft)}
 .lib-tools{background:var(--card);padding:10px 0 4px;border-bottom:1px solid var(--line)}
 @media (min-width:821px){.lib-tools{position:sticky;top:-32px;z-index:2}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.chip{border:1px solid #c9c1d3;background:#fff;border-radius:999px;padding:5px 12px;font:13.5px system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.chip{border:1px solid #c9c1d3;background:var(--card);border-radius:999px;padding:5px 12px;font:13.5px var(--f);color:var(--ink);cursor:pointer}
 .chip.on{background:var(--c-deep);border-color:var(--c-deep);color:#fff}
-.lib-search input{width:100%;max-width:360px;padding:8px 12px;border:1px solid #b9b1c4;border-radius:8px;font:16px system-ui,sans-serif;margin-top:6px}
-.lib-count{font:13px system-ui,sans-serif;margin:6px 0 0}
+.lib-search input{width:100%;max-width:360px;padding:8px 12px;border:1px solid #b9b1c4;border-radius:3px;font:16px var(--f);margin-top:6px}
+.lib-count{font:13px var(--f);margin:6px 0 0}
 .lib-item[hidden]{display:none}
 body.pl-open{overflow:hidden}
 .player{position:fixed;inset:0;z-index:40;background:rgba(32,26,42,.72);display:flex;align-items:center;justify-content:center;padding:16px}
-.pl-box{background:#fff;border-radius:14px;max-width:820px;width:100%;max-height:100%;overflow:auto;padding:16px 20px 18px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
-.pl-top{display:flex;justify-content:space-between;align-items:center;font:600 13px system-ui,sans-serif;color:var(--c-deep);letter-spacing:.5px;text-transform:uppercase}
+.pl-box{background:var(--card);border-radius:3px;max-width:820px;width:100%;max-height:100%;overflow:auto;padding:16px 20px 18px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.pl-top{display:flex;justify-content:space-between;align-items:center;font:600 13px var(--f);color:var(--c-deep);}
 .pl-x{background:none;border:0;font-size:22px;cursor:pointer;color:var(--muted);padding:4px 8px}
 .pl-body{display:flex;gap:20px;align-items:center;margin:8px 0 12px}
-.pl-fig{flex:0 0 46%;background:#fdfbf8;border-radius:10px;display:flex;justify-content:center;min-height:120px}
+.pl-fig{flex:0 0 46%;background:#fdfbf8;border-radius:3px;display:flex;justify-content:center;min-height:120px}
 .pl-fig svg{max-height:52vh}
 .pl-text h3{margin:0 0 4px;font-size:24px;font-weight:normal;color:var(--c-deep)}
 .pl-text p{margin:8px 0;font-size:17px}
-.pl-text .sym{font:15px system-ui,sans-serif;color:var(--muted)}
+.pl-text .sym{font:15px var(--f);color:var(--muted)}
 .pl-fig[hidden]{display:none!important}
-.pl-done{font:15px system-ui,sans-serif}.pl-done textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line,#ccc);border-radius:8px;margin:6px 0;background:transparent;color:inherit}.pl-done .ok{color:var(--c-deep)}
+.pl-done{font:15px var(--f)}.pl-done textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line,#ccc);border-radius:3px;margin:6px 0;background:transparent;color:inherit}.pl-done .ok{color:var(--c-deep)}
 .pl-ctrl{border-top:1px solid var(--line);padding-top:12px}
-.pl-time{font:600 34px/1 ui-monospace,Menlo,Consolas,monospace;text-align:center}
+.pl-time{font:600 34px/1 var(--f);text-align:center}
 .pl-bar{height:6px;background:#eee8f2;border-radius:3px;margin:10px 0;overflow:hidden}
 .pl-bar i{display:block;height:100%;width:0;background:var(--rainbow);background-size:820px 100%;transition:width .25s linear}
 .pl-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.pl-opts{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font:14px system-ui,sans-serif;color:var(--muted);margin-top:10px}
-.pl-opts select{font:14px system-ui,sans-serif;padding:3px 6px;margin-left:4px}
+.pl-opts{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font:14px var(--f);color:var(--muted);margin-top:10px}
+.pl-opts select{font:14px var(--f);padding:3px 6px;margin-left:4px}
 @media (max-width:640px){
   .pl-body{flex-direction:column;gap:8px}
   .pl-fig{flex:none;width:100%}
@@ -189,37 +195,37 @@ body.pl-open{overflow:hidden}
 }
 @media print{.player,.lib-tools,[data-follow]{display:none!important}.pos{break-inside:avoid}}
 /* ===== Saved progress, practice log, accessibility ===== */
-.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:#fff;color:var(--ink);padding:8px 14px;border-radius:6px;font:15px system-ui,sans-serif}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--card);color:var(--ink);padding:8px 14px;border-radius:3px;font:15px var(--f)}
 .skip:focus{left:8px}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.hbtn{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:6px 10px;font:14px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.hbtn{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:3px;padding:6px 10px;font:14px var(--f);cursor:pointer;white-space:nowrap}
 .hbtn:hover{background:rgba(255,255,255,.12)}
 .hbtns{display:flex;gap:8px;margin-left:12px}
 :focus-visible{outline:3px solid #2e86de;outline-offset:2px}
 article h2:focus{outline:none}
-.status{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font:15px system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;max-width:calc(100% - 32px);text-align:center}
+.status{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:3px;font:15px var(--f);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;max-width:calc(100% - 32px);text-align:center}
 .status.show{opacity:1;transform:translate(-50%,0)}
-.complete-box{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:34px;padding:16px 18px;border:2px dashed var(--c);border-radius:10px;font:15px system-ui,sans-serif}
+.complete-box{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:34px;padding:16px 18px;border:2px dashed var(--c);border-radius:3px;font:15px var(--f)}
 .complete-box span{color:var(--muted)}
 .complete-box.is-done{border-style:solid;background:var(--c-soft)}
 .linkbtn{background:none;border:0;padding:0;color:var(--c-deep);text-decoration:underline;cursor:pointer;font:inherit}
 .todo li{margin:6px 0}
 .codebox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
-.codebox code{font:600 20px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.5px;background:var(--c-soft);padding:10px 14px;border-radius:8px;word-break:break-all}
-.codebox input,.logform input,.logform select,.logform textarea{padding:9px 12px;border:1px solid #b9b1c4;border-radius:8px;font:16px system-ui,sans-serif;background:#fff;color:var(--ink)}
-.codebox input{width:16em;max-width:100%;text-transform:uppercase;letter-spacing:1px}
+.codebox code{font:600 20px/1.2 var(--f);background:var(--c-soft);padding:10px 14px;border-radius:3px;word-break:break-all}
+.codebox input,.logform input,.logform select,.logform textarea{padding:9px 12px;border:1px solid #b9b1c4;border-radius:3px;font:16px var(--f);background:var(--card);color:var(--ink)}
+.codebox input{width:16em;max-width:100%}
 .filebtn{position:relative;overflow:hidden}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .filebtn:focus-within{outline:3px solid #2e86de;outline-offset:2px}
 .btn.danger{color:var(--bad)!important;border-color:var(--bad)}
-.form-msg{font:15px system-ui,sans-serif;min-height:1px;margin:6px 0}
+.form-msg{font:15px var(--f);min-height:1px;margin:6px 0}
 .form-msg.ok{color:var(--ok)} .form-msg.bad{color:var(--bad)}
 .muted{color:var(--muted)}
 .log-summary{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-.log-summary div{flex:1 1 110px;background:var(--c-soft);border-radius:10px;padding:10px 12px;text-align:center;font:13px system-ui,sans-serif;color:var(--muted)}
+.log-summary div{flex:1 1 110px;background:var(--c-soft);border-radius:3px;padding:10px 12px;text-align:center;font:13px var(--f);color:var(--muted)}
 .log-summary strong{display:block;font-size:24px;color:var(--ink)}
-.logform{border:1px solid var(--line);border-radius:10px;padding:4px 18px 16px;margin:18px 0}
-.logform label{display:block;font:15px system-ui,sans-serif;margin:10px 0}
+.logform{border:1px solid var(--line);border-radius:3px;padding:4px 18px 16px;margin:18px 0}
+.logform label{display:block;font:15px var(--f);margin:10px 0}
 .logform label input,.logform label select,.logform label textarea{display:block;width:100%;margin-top:4px}
 .logform .row{display:flex;gap:12px;flex-wrap:wrap}
 .logform .row label{flex:1 1 140px}
@@ -228,7 +234,7 @@ article h2:focus{outline:none}
 .log-list{padding-left:22px}
 .log-list li{border-bottom:1px solid var(--line);padding:10px 0}
 .log-list p{margin:4px 0;font-size:16px}
-.log-head{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline;font:15px system-ui,sans-serif}
+.log-head{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline;font:15px var(--f)}
 .log-head .del{margin-left:auto;color:var(--bad);font-size:14px}
 fieldset.q{display:block;min-width:0;margin:16px 0}
 fieldset.q legend{font-weight:600;padding:0 4px;margin-bottom:6px}
@@ -244,20 +250,132 @@ fieldset.q legend{font-weight:600;padding:0 4px;margin-bottom:6px}
 }
 @media print{
   header,nav,.track,.footer-nav,.status,.skip,.no-print,.complete-box{display:none!important}
-  html,body,.wrap,main{display:block;height:auto;overflow:visible;background:#fff}
+  html,body,.wrap,main{display:block;height:auto;overflow:visible;background:var(--card)}
   main{padding:0}
   article{border:0;padding:0;max-width:none}
   a{color:inherit}
 }
+
+/* ===== Branchlight look: charcoal, Courier, and the tree lit in chakra colors ===== */
+body{font-size:18px;line-height:1.6}
+a{color:var(--c-deep)}
+header{background:var(--black);color:var(--ink);padding:16px 20px 13px}
+header .brand{color:var(--ink);text-decoration:none;font-size:21px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+header .brand:hover{color:var(--lime)}
+header h1{font-size:18px;color:var(--muted);white-space:nowrap}
+header .prog{font-size:15px;opacity:1;color:var(--muted)}
+.hbtn,#menuBtn{border-color:#77777a;color:var(--ink);font-size:15px;padding:7px 11px 5px}
+.hbtn:hover,#menuBtn:hover{background:var(--ink);color:var(--black)}
+.track{background:var(--plate)}
+nav{background:#161617;font-size:16px;scrollbar-color:#666 transparent}
+nav button:disabled{color:#8a8a8d}
+nav .done .dot{color:var(--black);font-weight:700}
+nav .navlinks{margin:14px 18px 8px;padding-top:14px;border-top:1px solid var(--line)}
+nav .navlinks a{display:block;padding:5px 0;color:var(--ink);text-underline-offset:4px}
+nav .navlinks a:hover{color:var(--lime)}
+main{padding-top:0}
+article{border:0;max-width:820px;padding:0 48px 44px}
+/* the banner climbs the tree: roots in the first lesson, crown in the last */
+article::before{content:"";display:block;height:170px;margin:0 -48px 34px;
+  background:linear-gradient(rgba(12,12,13,0) 55%,var(--card)),linear-gradient(var(--c),var(--c)),url(tree-lit.webp) 50% var(--climb)/cover no-repeat;
+  background-blend-mode:normal,multiply,normal}
+article[data-l="0"]::before{height:min(560px,68vh);background-image:linear-gradient(rgba(12,12,13,0) 72%,var(--card)),
+  linear-gradient(#a94fc6,#5563dd 20%,#2e86de 36%,#2fa36b 52%,#f4b400 67%,#f08a24 78%,#e2483f 90%),url(tree-lit.webp);background-position:0 0,0 0,50% 88%}
+article h2{font-size:clamp(29px,4.4vw,42px);line-height:1.08;font-weight:700;color:var(--ink);margin-bottom:14px;text-wrap:balance}
+article h3{font-size:22px;line-height:1.25;margin-top:34px;color:var(--c-deep)}
+article .kicker{font-size:16px;color:var(--c-deep)}
+.btn{background:var(--lime);color:var(--black)!important;font-weight:700;font-size:17px;padding:13px 22px 10px;line-height:1.2}
+.btn:hover:not(:disabled){background:var(--ink)}
+.btn.secondary{background:transparent;color:var(--ink)!important;border:1px solid var(--ink)}
+.btn.secondary:hover:not(:disabled){background:var(--ink);color:var(--black)!important}
+.btn.danger{color:var(--bad)!important;border-color:var(--bad)}
+.footer-nav{max-width:820px}
+.callout,.script,.ck{border-left-width:1px}
+.callout{border:1px solid var(--c)}
+.callout.warn{background:#30290f;border-color:#f4b400}
+.script{border:1px solid var(--line);background:var(--plate)}
+.ck{border:1px solid var(--c)}
+.ck-h,.obj-h,.part-h{font-size:16px;font-weight:700}
+.ck-opts button{border-color:#77777a;font-size:16px}
+.ck-opts button.pick-ok{background:#143322}.ck-opts button.pick-bad{background:#3a1b19}
+.teacher{background:none;padding:0;margin:26px 0;gap:20px}
+.teacher img{flex:none;width:112px;height:122px;object-fit:cover;background:#777;filter:grayscale(1) contrast(1.28) brightness(.95)}
+.attune{background:var(--ink);color:var(--black);padding:30px 32px 28px;margin:34px 0 10px}
+.attune h3{margin:0;color:var(--black);font-size:26px}
+.attune p{margin:10px 0 18px}
+.attune .btn{background:var(--black);color:var(--ink)!important}
+.attune .btn:hover{background:var(--lime);color:var(--black)!important}
+.steps li::before,.flow li::before{color:var(--black);font-weight:700}
+.result.fail{background:#3a1b19;color:var(--ink)}
+.codebox input,.logform input,.logform select,.logform textarea,.lib-search input{border-color:#8a8a8d;color:var(--ink);background:var(--plate)}
+.chip{border-color:#8a8a8d}.chip.on{color:var(--black)}
+.pos .pfig,.pl-fig{background:var(--plate)}
+.pos .hv-tag{color:#ffb492;background:#3a2015}
+.pos .red{background:#3a1b19;color:#ffb3ac}
+.player{background:rgba(0,0,0,.84)}.pl-box{border:1px solid var(--line)}.pl-bar{background:var(--line)}
+.pl-text h3{font-weight:700;color:var(--ink)}
+.status{background:var(--lime);color:var(--black);font-weight:700}
+.skip{background:var(--lime);color:var(--black)}
+:focus-visible{outline-color:var(--blue)}
+/* figures: same drawings, on black */
+.fig svg text,.rkfig text{font-family:var(--f);letter-spacing:-.045em}
+.fig svg text[fill="#2b2438"]{fill:var(--ink)}
+.fig svg text[fill="#6b6478"]{fill:var(--muted)}
+.fig svg text[fill="#6b4f2e"],.fig svg text[fill="#8a6500"]{fill:#f3cf6b}
+.fig svg text[fill="#1d6e47"]{fill:#86d9ae}
+.fig svg text[fill="#51309a"]{fill:#c3abf5}
+.fig svg text[fill="#d64541"]{fill:#f0817d}.fig svg text[fill="#6a3fc1"]{fill:#b79bf0}.fig svg text[fill="#3c4fc6"]{fill:#97a5f5}
+.fig svg [stroke="#6a3fc1"]{stroke:#a98af0}.fig svg [stroke="#a8322f"]{stroke:#ef7672}.fig svg path[fill="#a8322f"]{fill:#ef7672}
+.fig svg [stroke="#8a6a46"]{stroke:#c29a6b}
+.fig svg circle[fill="#2b2438"]{fill:#5a5a5e}
+.fig svg rect:is([fill="#eef1fb"],[fill="#eef4fb"],[fill="#f3eefb"],[fill="#f7f3fb"],[fill="#fdf5f1"],[fill="#fdf7ef"],[fill="#faf7f2"],[fill="#fdf1ef"],[fill="#e9f5ee"],[fill="#eaf6ef"],[fill="#eeeefb"],[fill="#efebfa"],[fill="#fff"]){fill:var(--plate)}
+.fig svg rect[fill="#fbe9e8"]{fill:#3a2120}.fig svg rect[fill="#e5f4ec"]{fill:#1b3327}.fig svg rect[fill="#ede6f8"]{fill:#2b2240}.fig svg rect[fill="#e9e1d6"]{fill:#3b3631}
+.rkfig .tbl{fill:#2c2c2e;stroke:#5c5c60}.rkfig .pillow{fill:#3d3d41;stroke:#6a6a6e}
+.rkfig .chair{fill:#2f2f33;stroke:#5c5c60}.rkfig .chairl{stroke:#5c5c60}
+.rkfig .hand .glow{opacity:.5}
+.rkfig .hand.hover .pad,.rkfig .hand.hover .jt{stroke:#ff9466;fill-opacity:.24}
+.rkfig .badge circle{fill:#ebebe6}.rkfig .badge text{fill:#0c0c0d}
+.rkfig .sweep,.rkfig .sweep-h{stroke:#5bb0ff}
+.hbtn .sm{display:none}
+@media (max-width:1080px){header .prog{display:none}.hbtns{margin-left:auto}}
+@media (max-width:820px){
+  body{font-size:17px}
+  header .brand{display:none}
+  header{padding:12px 12px 9px}
+  nav{top:0;z-index:15}
+  main{padding:0 0 28px}
+  article{padding:0 20px 34px}
+  article::before{height:130px;margin:0 -20px 26px}
+  article[data-l="0"]::before{height:380px}
+  .footer-nav{padding:0 20px}
+  .attune{padding:24px 20px 22px}
+  article table{display:block;overflow-x:auto;max-width:100%}
+  article h2{overflow-wrap:break-word}
+  .fig{margin-left:-8px;margin-right:-8px}
+}
+@media (max-width:420px){header h1{font-size:15px}.hbtn,#menuBtn{font-size:14px;padding:6px 7px 4px}.hbtns{gap:5px}.hbtn .xl{display:none}.hbtn .sm{display:inline}}
+@media print{
+  :root{--ink:#000!important;--muted:#444!important;--card:#fff!important;--plate:#fff!important;--line:#bbb!important;--c-deep:#222!important;--c-soft:#fff!important;--ok:#060!important;--bad:#900!important;color-scheme:light}
+  article::before{display:none!important}
+}
+.through{font-size:clamp(21px,2.7vw,27px);line-height:1.35;font-weight:700;color:var(--lime);margin:0 0 14px;text-wrap:balance}
+.practice{border:0;background:var(--c-soft);padding:26px 28px 24px;margin:44px 0 0}
+.practice h3{margin:0;font-size:26px;color:var(--ink)}
+.practice p{margin:12px 0}.practice .refrain{margin:6px 0 14px;color:var(--c-deep);font-weight:700}
+.namelab{display:block;margin:14px 0 4px}.namein{width:100%;max-width:360px;padding:10px 12px 8px;border:1px solid #8a8a8d;border-radius:3px;background:var(--plate);color:var(--ink);font:17px var(--f)}
+.cert{margin-top:18px}.cert .big{font-weight:700}.cert .who{font-size:20px;min-height:1.5em}
+@media print{.through{color:#000}}
+body.gated nav,body.gated .hbtns,body.gated #menuBtn,body.gated .footer-nav,body.gated .prog{display:none!important}
 </style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to lesson</a>
 <header>
-  <button id="menuBtn" aria-controls="nav" aria-expanded="false">☰ Lessons</button>
-  <h1>Reiki Level 2 <small>Okuden</small></h1>
+  <button id="menuBtn" aria-controls="nav" aria-expanded="false">Lessons</button>
+  <a class="brand" href="https://www.branchlight.net/">Branchlight Reiki</a>
+  <h1>Reiki Level 2</h1>
   <span class="prog" id="prog"></span>
-  <div class="hbtns"><button class="hbtn" id="logBtn" aria-label="Practice log"><span aria-hidden="true">📓</span><span class="lbl"> Practice log</span></button><button class="hbtn" id="progressBtn" aria-label="My progress"><span aria-hidden="true">💾</span><span class="lbl"> My progress</span></button></div>
+  <div class="hbtns"><button class="hbtn" id="logBtn" aria-label="Practice log"><span class="xl">Practice log</span><span class="sm">Log</span></button><button class="hbtn" id="progressBtn" aria-label="My progress"><span class="xl">My progress</span><span class="sm">Progress</span></button></div>
 </header>
 <div class="track"><div class="fill" id="fill"></div></div>
 <div class="wrap">
@@ -265,8 +383,8 @@ fieldset.q legend{font-weight:600;padding:0 4px;margin-bottom:6px}
   <main id="main">
     <article id="content" tabindex="-1"></article>
     <div class="footer-nav">
-      <button class="btn secondary" id="prevBtn">← Back</button>
-      <button class="btn" id="nextBtn">Next →</button>
+      <button class="btn secondary" id="prevBtn">Back</button>
+      <button class="btn" id="nextBtn">Next</button>
     </div>
   </main>
 </div>
@@ -276,33 +394,35 @@ fieldset.q legend{font-weight:600;padding:0 4px;margin-bottom:6px}
 /* ===== Teacher details ===== */
 var TEACHER = {
   name: "Luke Allis",
-  business: "The Black Root Press",
-  website: "https://theblackrootpress.com",
-  email: "editor@theblackrootpress.com",
-  paypalEmail: "luke.allis14@gmail.com"
+  business: "Branchlight Reiki",
+  website: "https://www.branchlight.net/",
+  email: "luke@branchlight.net"
 };
 var PASS_MARK = 80;
-var ATTUNE_QR = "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";
-var ATTUNE_PAY_URL = "https://www.paypal.com/ncp/payment/HA9Y6ZR8G53PQ";
-/* Chakra colors, root to crown, one per page: [main, deep text, soft tint] */
+/* Chakra colors, root to crown, one per page: [main, text on black, dark tint] */
 var COLORS = [
-  ["#d64541","#a8322f","#fbe9e8"],["#e2553f","#ad3c2b","#fceae6"],["#e8603c","#b5432a","#fdece6"],["#f08a24","#a85a0f","#fdf0e1"],
-  ["#f4b400","#8a6500","#fdf6dc"],["#7cb342","#4c7a1f","#eef6e5"],["#2fa36b","#1d6e47","#e5f4ec"],["#1aa3a3","#0f6f70","#e2f4f4"],
-  ["#2e86de","#1d5fa3","#e4effb"],["#3c4fc6","#2c3a9a","#e7e9f8"],["#5347c4","#3d3496","#eae8f8"],["#6a3fc1","#51309a","#ede6f8"],["#9b3fb5","#74298a","#f4e6f8"]
+  ["#d64541","#e0726f","#351c1c"],
+  ["#e2553f","#e7705e","#371f1c"],
+  ["#e8603c","#ea6d4c","#38211c"],
+  ["#f08a24","#f08a24","#392818"],
+  ["#f4b400","#f4b400","#3a2f11"],
+  ["#7cb342","#7cb342","#262f1d"],
+  ["#2fa36b","#37a771","#192c24"],
+  ["#1aa3a3","#1aa3a3","#152c2d"],
+  ["#2e86de","#4b97e3","#182737"],
+  ["#3c4fc6","#828edb","#1b1e33"],
+  ["#5347c4","#9189d9","#1f1d33"],
+  ["#6a3fc1","#a084d7","#231b32"],
+  ["#9b3fb5","#bb7ccd","#2b1b30"]
 ];
 /* spread the chakra colors evenly across however many pages the course has */
 function col(i){var n=LESSONS.length;return COLORS[n<2?0:Math.round(i*(COLORS.length-1)/(n-1))];}
-var MAIL = "mailto:"+TEACHER.email+"?subject="+encodeURIComponent("Reiki Level 2 attunement")+"&body="+encodeURIComponent("Hi Luke,\n\nI've completed Reiki Level 2 and would like to arrange my attunement. My quiz results screenshot is attached.\n\nThank you!");
+var MAIL = "mailto:"+TEACHER.email+"?subject="+encodeURIComponent("Reiki Level 2 attunement")+"&body="+encodeURIComponent("Hi Luke,\n\nI'm interested in receiving my Reiki Level 2 attunement.\n\nThank you!");
 
 function attunementSteps(){return `
-<ol class="steps">
-<li><strong>Pass the final quiz</strong>, then take a screenshot of your results.</li>
-<li><strong>Email the screenshot to ${TEACHER.name}</strong> to arrange your attunement.<br>
-<a class="btn" href="${MAIL}" target="_blank" rel="noopener">✉ Email Luke</a></li>
-<li><strong>Send your attunement donation through PayPal</strong>, $10 minimum.
-<div class="paybox"><a href="${ATTUNE_PAY_URL}" target="_blank" rel="noopener"><img src="data:image/png;base64,${ATTUNE_QR}" alt="PayPal QR code for the Reiki Level 2 distance attunement"></a>
-<div class="addr"><strong>Scan this code with your phone's camera</strong> to pay with PayPal, or <a href="${ATTUNE_PAY_URL}" target="_blank" rel="noopener">tap here to pay</a>.</div></div></li>
-</ol>`;}
+<div class="attune"><h3>Interested in receiving your attunement?</h3>
+<p>Reach out to Luke at ${TEACHER.email}.</p>
+<a class="btn" href="${MAIL}">Email Luke</a></div>`;}
 
 
 
@@ -727,13 +847,13 @@ function posCard(p,who,opts){
     +'</figcaption></figure>';
 }
 function posGrid(list,who,opts){return '<div class="pos-grid">'+list.map(function(p){return posCard(p,who,opts);}).join("")+'</div>';}
-function followBtn(seq,label){return '<p><button class="btn" data-follow="'+seq+'">▶ '+(label||"Follow along")+'</button> <span class="muted" style="font:14px system-ui,sans-serif">One position at a time, with a timer and a soft chime.</span></p>';}
+function followBtn(seq,label){return '<p><button class="btn" data-follow="'+seq+'">'+(label||"Follow along")+'</button> <span class="muted" style="font:14px var(--f)">One position at a time, with a timer and a soft chime.</span></p>';}
 function check(q,opts,c,why){
   return '<div class="ck" data-c="'+c+'" data-why="'+why.replace(/"/g,"&quot;")+'"><p class="ck-h">Check yourself</p><p class="ck-q">'+q+'</p><div class="ck-opts">'
     +opts.map(function(o,i){return '<button type="button" data-i="'+i+'">'+o+'</button>';}).join("")+'</div><p class="ck-fb" aria-live="polite"></p></div>';
 }
 function objectives(items){return '<div class="obj"><p class="obj-h">In this lesson you will</p><ul>'+items.map(function(i){return '<li>'+i+'</li>';}).join("")+'</ul></div>';}
-function practiceBox(t){return '<div class="practice"><p class="obj-h">Practice before the next lesson</p>'+t+'<p><button class="linkbtn" data-open-log="1">Open your practice log</button></p></div>';}
+function practiceBox(t){return '<div class="practice"><h3>Now go practice</h3><p class="refrain">That was the how-to. This is the part that counts.</p>'+t+'<p><button class="btn secondary" data-open-log="1">Open your practice log</button></p></div>';}
 
 /* ===== Lesson: Self-Healing with the Symbols ===== */
 function lessonSelf(k){return `
@@ -792,8 +912,8 @@ ${posGrid(SEQ.self,"self")}
 <p>Many practitioners find this one of the most meaningful parts of Level 2. Choose a moment from your past when you needed support. Draw Hon Sha Ze Sho Nen, then Sei Heiki, then Cho Ku Rei. Picture your younger self and send them Reiki, along with whatever words you wish you'd heard then. Go gently, and stop if it feels like too much.</p>
 ${check("You're short on time but want to keep your daily practice. What's the best approach?",["Skip today; Reiki only works as a full session","Do a shorter routine, such as the quick daily positions","Do only the back positions"],1,"Even a short routine is real Reiki and keeps your practice going. Do the full 18 positions when you have time.")}
 ${check("Which position finishes the full self-treatment sequence?",["Hands on the crown","Holding your feet","Hands over the eyes"],1,"The sequence ends by holding your feet, which grounds you. Then seal with Cho Ku Rei and return to gassho.")}
-${practiceBox("<p>Give yourself the full 18-position self-treatment at least three times this week, and a short routine on the other days. Log each one: which positions felt warm, tingly or quiet, and which symbols you used.</p>")}
 <div class="callout warn">Self-healing supports your wellbeing, but it doesn't replace medical or mental health care. Use Reiki alongside the care of qualified professionals.</div>
+${practiceBox("<p>Give yourself the full 18-position self-treatment at least three times this week, and a short routine on the other days. Log each one: which positions felt warm, tingly or quiet, and which symbols you used.</p>")}
 `;}
 
 /* ===== Lesson: Preparing to Treat Others ===== */
@@ -1057,7 +1177,7 @@ ${practiceBox("<p>Pick three positions from the library that fit something you o
     ov.innerHTML='<div class="pl-box"><div class="pl-top"><span class="pl-step" id="plStep"></span><button class="pl-x" id="plClose" aria-label="Close follow-along">✕</button></div>'
       +'<div class="pl-body"><div class="pl-fig" id="plFig"></div><div class="pl-text"><h3 id="plName" tabindex="-1"></h3><span class="where" id="plWhere"></span><p id="plHow"></p><p class="sym" id="plSym"></p><div class="pl-done" id="plDone"></div></div></div>'
       +'<div class="pl-ctrl"><div class="pl-time" id="plTime" aria-live="off">3:00</div><div class="pl-bar"><i id="plBar"></i></div>'
-      +'<div class="pl-btns"><button class="btn secondary" id="plPrev">← Back</button><button class="btn" id="plPlay">▶ Start timer</button><button class="btn secondary" id="plNext">Next →</button></div>'
+      +'<div class="pl-btns"><button class="btn secondary" id="plPrev">Back</button><button class="btn" id="plPlay">Start timer</button><button class="btn secondary" id="plNext">Next</button></div>'
       +'<div class="pl-opts"><label>Minutes per position <select id="plMins">'+[1,2,3,4,5].map(function(m){return '<option'+(m===P.mins?' selected':'')+'>'+m+'</option>';}).join("")+'</select></label>'
       +'<label><input type="checkbox" id="plSound" checked> Chime between positions</label></div></div></div>';
     document.body.appendChild(ov);P.el=ov;document.body.classList.add("pl-open");
@@ -1089,7 +1209,7 @@ ${practiceBox("<p>Pick three positions from the library that fit something you o
     if(!P)return;var tot=P.mins*60;
     P.el.querySelector("#plTime").textContent=P.i>=P.list.length?"✓":fmt(P.left);
     P.el.querySelector("#plBar").style.width=(P.i>=P.list.length?100:Math.round((1-P.left/tot)*100))+"%";
-    P.el.querySelector("#plPlay").textContent=P.run?"❚❚ Pause":(P.i>=P.list.length?"↺ Start again":"▶ Start timer");
+    P.el.querySelector("#plPlay").textContent=P.run?"❚❚ Pause":(P.i>=P.list.length?"↺ Start again":"Start timer");
     P.el.querySelector("#plPrev").disabled=P.i===0;P.el.querySelector("#plNext").disabled=P.i>=P.list.length;
   }
   function toggle(){
@@ -1127,27 +1247,19 @@ ${practiceBox("<p>Pick three positions from the library that fit something you o
 
 var LESSONS = [
 {title:"Welcome", html:function(){return `
-<figure class="fig"><svg viewBox="0 0 760 230" role="img" aria-label="Rainbow sunrise of chakra colors" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2438"/><stop offset="1" stop-color="#4a3a63"/></linearGradient></defs>
-<rect width="760" height="230" rx="14" fill="url(#sky)"/><line x1="380" y1="200" x2="636" y2="155" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><line x1="380" y1="200" x2="621" y2="103" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><line x1="380" y1="200" x2="596" y2="55" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><line x1="380" y1="200" x2="561" y2="13" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><line x1="380" y1="200" x2="518" y2="-20" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><line x1="380" y1="200" x2="469" y2="-44" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><line x1="380" y1="200" x2="416" y2="-57" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><line x1="380" y1="200" x2="362" y2="-59" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><line x1="380" y1="200" x2="308" y2="-50" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><line x1="380" y1="200" x2="258" y2="-30" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><line x1="380" y1="200" x2="213" y2="1" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><line x1="380" y1="200" x2="175" y2="40" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><line x1="380" y1="200" x2="146" y2="86" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><line x1="380" y1="200" x2="128" y2="137" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><line x1="380" y1="200" x2="120" y2="191" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><path d="M210 200 A170 170 0 0 1 550 200" fill="none" stroke="#d64541" stroke-width="13" opacity=".92"/><path d="M230 200 A150 150 0 0 1 530 200" fill="none" stroke="#f08a24" stroke-width="13" opacity=".92"/><path d="M250 200 A130 130 0 0 1 510 200" fill="none" stroke="#f4b400" stroke-width="13" opacity=".92"/><path d="M270 200 A110 110 0 0 1 490 200" fill="none" stroke="#2fa36b" stroke-width="13" opacity=".92"/><path d="M290 200 A90 90 0 0 1 470 200" fill="none" stroke="#2e86de" stroke-width="13" opacity=".92"/><path d="M310 200 A70 70 0 0 1 450 200" fill="none" stroke="#3c4fc6" stroke-width="13" opacity=".92"/><path d="M330 200 A50 50 0 0 1 430 200" fill="none" stroke="#9b3fb5" stroke-width="13" opacity=".92"/>
-<circle cx="380" cy="200" r="22" fill="#fff" opacity=".95"/>
-<rect x="0" y="200" width="760" height="30" fill="#2b2438"/>
-<text x="380" y="222" text-anchor="middle" fill="#fff" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" letter-spacing="3">REIKI IS FOR EVERYONE</text>
-<g fill="#fff" opacity=".7"><circle cx="90" cy="50" r="1.8"/><circle cx="150" cy="110" r="1.2"/><circle cx="640" cy="60" r="1.8"/><circle cx="700" cy="130" r="1.2"/><circle cx="560" cy="30" r="1.2"/><circle cx="210" cy="36" r="1.2"/></g></svg></figure>
-<div class="kicker">Okuden · Second Degree</div>
 <h2>Reiki Level 2</h2>
-<p>Okuden means "inner teachings." Level 1 opened the door; Level 2 takes you deeper. In this level you'll learn the three sacred Reiki symbols, how to send Reiki across distance and time, how to bring the symbols into your self-healing practice, and how to begin sharing Reiki with clients.</p>
-<div class="teacher"><div class="badge">✦</div><div><strong>Your teacher: ${TEACHER.name}</strong><br>Reiki Master and founder of <a href="${TEACHER.website}" target="_blank" rel="noopener">${TEACHER.business}</a></div></div>
-<h3>Why this course is free</h3>
-<p>Reiki is meant for everyone. Too often it's put behind high prices that keep it out of reach for the people who could benefit from it most. This course is my way of opening the door: Reiki Levels 1 and 2 are completely free for anyone who wants to take them.</p>
+<p class="through">This course gives you the how-to. Practicing is what you actually need to do.</p>
+<p>Read a lesson, then put your hands to work before you move on. Every lesson ends with something to practice, and the practice log keeps track.</p>
+<div class="teacher"><img src="https://static.wixstatic.com/media/e7f787_92639ceba17942bd85f259319664da22~mv2.jpg/v1/fill/w_1000,h_1100,al_c,q_85,enc_auto/luke.jpg" alt="Luke Allis, smiling in a black beanie"><div><strong>Your teacher: ${TEACHER.name}</strong><br>Reiki Master at <a href="${TEACHER.website}">${TEACHER.business}</a> and founder of The Black Root Press</div></div>
 <h3>Your path through Reiki</h3>
 <table>
-<tr><th>Level</th><th>What it covers</th><th>Cost</th></tr>
-<tr><td><strong>Level 1 · Shoden</strong></td><td>Foundations, self-healing and treating others</td><td>Free</td></tr>
-<tr><td><strong>Level 2 · Okuden</strong><br>(this course)</td><td>The three Reiki symbols, distance healing and working with clients</td><td>Free</td></tr>
-<tr><td><strong>Level 3 · Shinpiden</strong><br>Master/Teacher</td><td>The Master symbol, advanced practice, passing attunements and teaching. Includes your Reiki Master certificate, which certifies you to practice and teach as a Reiki Master.</td><td>$33.33 minimum donation</td></tr>
+<tr><th>Level</th><th>What it covers</th></tr>
+<tr><td><strong>Level 1 · Shoden</strong></td><td>Foundations, self-healing and treating others</td></tr>
+<tr><td><strong>Level 2 · Okuden</strong><br>(this course)</td><td>The three Reiki symbols, distance healing and working with clients</td></tr>
+<tr><td><strong>Level 3 · Shinpiden</strong><br>Master/Teacher</td><td>The Master symbol, advanced practice, passing attunements and teaching. Requires your Level 1 and Level 2 attunements.</td></tr>
 </table>
 <h3>Before you begin</h3>
-<p>This course builds on Reiki Level 1. If you haven't taken it yet, start there; it's free too. You'll use the hand positions, the Five Principles and the protection practices from Level 1 throughout this course.</p>
+<p>This course builds on <a href="reiki-level-1.html">Reiki Level 1</a>. You'll use the hand positions, the Five Principles and the protection practices from Level 1 throughout this course.</p>
 <h3>What you'll learn</h3>
 <ul>
 <li>What changes at Level 2, and how to honor the symbols</li>
@@ -1164,23 +1276,13 @@ var LESSONS = [
 <li>Reiki for animals</li>
 <li>How your Level 2 attunement works</li>
 </ul>
-<h3>How this course works</h3>
-<p>Work through the lessons in order, and click <strong>Next</strong> at the end of each one; that marks the lesson complete automatically. Your progress saves in this browser; to continue on another device, use the resume code under <strong>My progress</strong>. Record your practice sessions in the <strong>Practice log</strong>. The final quiz unlocks once every lesson is complete; you'll need ${PASS_MARK}% to pass, and you can retake it as often as you like.</p>
-<p>You're welcome to take this course without receiving an attunement; the knowledge here is yours either way. But the Level 2 attunement is what activates the symbols for you, and it is <strong>vital if you want to become a Reiki Master</strong>: your Level 1 and Level 2 attunements are both required before you can take Level 3.</p>
-<hr class="rainbow-rule">
-<h3>When you finish: your attunement</h3>
-<p>This course teaches you the Level 2 practice. The attunement is what empowers the symbols for you, and I offer it by distance.</p>
 ${attunementSteps()}
-<p>Attunements are a <strong>$10 minimum donation</strong>. You're welcome to give more if you're able.</p>
-<h3>Where your donation goes</h3>
-<p><strong>Every $10 donation supports a trans or non-binary artist</strong> through <strong>${TEACHER.business}</strong>.</p>
-<p><a class="btn secondary" href="${TEACHER.website}" target="_blank" rel="noopener">Visit The Black Root Press →</a></p>
 `;}},
 
 {title:"What Changes at Level 2", html:function(){return `
 <div class="kicker">Lesson 1</div>
 <h2>What Changes at Level 2</h2>
-<p>At Level 1, Reiki flows through your hands wherever you place them. Level 2 gives you three <strong>symbols</strong>, each a focus for a different quality of Reiki. Practitioners often describe them as keys: they don't create the energy, but they open particular doors to it.</p>
+<p>At Level 1, Reiki flows through your hands wherever you place them. Level 2 gives you three <strong>symbols</strong>, each a focus for a different quality of Reiki. Practitioners often describe them as keys: they don't create the energy, but they open particular doors to it. That's why this level is traditionally called Okuden, or "inner teachings."</p>
 <figure class="fig"><svg viewBox="0 0 720 230" role="img" aria-label="The three Level 2 symbols: power, harmony and connection" xmlns="http://www.w3.org/2000/svg"><rect width="720" height="230" rx="14" fill="#faf7f2"/><rect x="30" y="24" width="200" height="182" rx="14" fill="#fbe9e8"/><path d="M108 60 L130 60 L130 120 M130 72 A22 22 0 0 0 130 116 A16 16 0 0 0 130 84 A12 12 0 0 0 130 108 A7 7 0 0 0 130 94" fill="none" stroke="#d64541" stroke-width="5" stroke-linecap="round"/><text x="130" y="160" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#d64541">Power</text><text x="130" y="184" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">Cho Ku Rei</text><rect x="260" y="24" width="200" height="182" rx="14" fill="#e5f4ec"/><circle cx="346" cy="90" r="24" fill="#2fa36b" opacity=".5"/><circle cx="374" cy="90" r="24" fill="#2e86de" opacity=".5"/><text x="360" y="160" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#2fa36b">Harmony</text><text x="360" y="184" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">Sei Heiki</text><rect x="490" y="24" width="200" height="182" rx="14" fill="#ede6f8"/><circle cx="556" cy="96" r="10" fill="#6a3fc1"/><circle cx="624" cy="96" r="10" fill="#6a3fc1"/><path d="M566 92 Q590 50 614 92" fill="none" stroke="#6a3fc1" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round"/><text x="590" y="160" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#6a3fc1">Connection</text><text x="590" y="184" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">Hon Sha Ze Sho Nen</text></svg></figure>
 <h3>What you may notice</h3>
 <ul>
@@ -1211,6 +1313,7 @@ ${attunementSteps()}
 </ul>
 <h3>Other symbols you may come across</h3>
 <p>Usui Reiki uses three symbols at Level 2 and one at Master level. As Reiki spread, some teachers added symbols from other traditions or from their own practice, such as the <strong>reversed Cho Ku Rei</strong> (drawn clockwise), <strong>Zonar</strong>, <strong>Harth</strong>, <strong>Johre</strong>, <strong>Raku</strong> and <strong>Motor Zanon</strong>. They aren't part of traditional Usui Reiki, and you don't need them. The three symbols in this course cover everything. If you're drawn to explore them later, learn them from a teacher who works with them.</p>
+${practiceBox("<p>Before you start on the symbols, give yourself a full self-treatment the way you learned it at Level 1. Log how your hands feel, so you can look back and compare.</p>")}
 `;}},
 
 {title:"Cho Ku Rei: Power", html:function(){return `
@@ -1239,7 +1342,7 @@ ${attunementSteps()}
 <tr><td><strong>Home and work</strong></td><td>Draw it invisibly on your front door, under the doormat, on your desk, documents, phone or computer.</td></tr>
 <tr><td><strong>Gifts and letters</strong></td><td>Draw it under the stamp on a letter, under the label on a gift, or (invisibly) on your children's clothes.</td></tr>
 </table>
-<div class="callout"><strong>Practice:</strong> For the next week, draw Cho Ku Rei on your palms each morning and notice whether your hands feel different.</div>
+${practiceBox("<p>For the next week, draw Cho Ku Rei on your palms each morning and notice whether your hands feel different.</p>")}
 `;}},
 
 {title:"Sei Heiki: Harmony", html:function(){return `
@@ -1299,6 +1402,7 @@ ${attunementSteps()}
 <li>You can also draw the sandwich on your palms, then rest them on any hand position.</li>
 <li>Keep tissues nearby. Emotions often rise when Sei Heiki is used.</li>
 </ul>
+${practiceBox("<p>Copy Sei Heiki onto paper 20 to 30 times, large and slow at first. Then draw it on your palm before each self-healing session this week.</p>")}
 `;}},
 
 {title:"Hon Sha Ze Sho Nen: Connection", html:function(){return `
@@ -1310,7 +1414,7 @@ ${attunementSteps()}
 <figure class="fig"><svg viewBox="0 0 560 360" role="img" aria-label="The five kanji behind Hon Sha Ze Sho Nen" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="360" rx="14" fill="#eeeefb"/><rect x="150" y="30" width="58" height="58" rx="10" fill="#3c4fc6"/><text x="179" y="72" text-anchor="middle" font-size="36" fill="#fff" font-family="serif">本</text><text x="226" y="56" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#2b2438">hon</text><text x="226" y="76" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" fill="#6b6478">the essence or cause</text><rect x="150" y="94" width="58" height="58" rx="10" fill="#4a49c5"/><text x="179" y="136" text-anchor="middle" font-size="36" fill="#fff" font-family="serif">者</text><text x="226" y="120" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#2b2438">sha</text><text x="226" y="140" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" fill="#6b6478">coming into existence</text><rect x="150" y="158" width="58" height="58" rx="10" fill="#5847c4"/><text x="179" y="200" text-anchor="middle" font-size="36" fill="#fff" font-family="serif">是</text><text x="226" y="184" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#2b2438">ze</text><text x="226" y="204" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" fill="#6b6478">harmonizing appropriately</text><rect x="150" y="222" width="58" height="58" rx="10" fill="#6a3fc1"/><text x="179" y="264" text-anchor="middle" font-size="36" fill="#fff" font-family="serif">正</text><text x="226" y="248" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#2b2438">sho</text><text x="226" y="268" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" fill="#6b6478">correctly or justly</text><rect x="150" y="286" width="58" height="58" rx="10" fill="#9b3fb5"/><text x="179" y="328" text-anchor="middle" font-size="36" fill="#fff" font-family="serif">念</text><text x="226" y="312" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#2b2438">nen</text><text x="226" y="332" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" fill="#6b6478">the heart or the thoughts, now</text></svg></figure>
 <h3>The symbol</h3>
 <p>This is the longest and most complex symbol, so take your time with it. It has 21 strokes, drawn exactly as numbered below.</p>
-<figure class="fig"><svg viewBox="0 0 600 580" role="img" aria-label="Hon Sha Ze Sho Nen with 21 numbered strokes, drawn top to bottom and left to right in the order HON (strokes 1 to 5), SHA (6 to 10), SHO (11 to 14), ZE (15 and 16) and NEN (17 to 21). ZE is drawn after SHO but spoken before it." xmlns="http://www.w3.org/2000/svg"><rect width="600" height="580" rx="14" fill="#efebfa"/><path d="M100 62 L210 58" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 30 L155 140" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M152 68 L100 112" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 68 L214 108" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 120 L184 118" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 158 L216 152" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M174 136 C162 178 142 204 110 226" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 188 L140 246" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 188 L198 186 L198 246" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M142 212 L194 212" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M116 248 L220 244" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M168 246 L168 318" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M134 268 L134 306" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M168 280 L206 278" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 326 C150 360 128 388 90 404" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M164 340 C184 372 206 392 238 402" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M124 426 L180 424" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 452 L186 448 C172 488 142 524 96 552" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M210 446 C186 474 188 522 216 550" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 470 C220 484 220 502 230 514" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M246 456 C260 474 260 504 244 522" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="62" r="9" fill="#2b2438"/><text x="86" y="65.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">1</text><circle cx="172" cy="26" r="9" fill="#2b2438"/><text x="172" y="29.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">2</text><circle cx="86" cy="112" r="9" fill="#2b2438"/><text x="86" y="115.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">3</text><circle cx="228" cy="110" r="9" fill="#2b2438"/><text x="228" y="113.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">4</text><circle cx="114" cy="126" r="9" fill="#2b2438"/><text x="114" y="129.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">5</text><circle cx="92" cy="158" r="9" fill="#2b2438"/><text x="92" y="161.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">6</text><circle cx="190" cy="136" r="9" fill="#2b2438"/><text x="190" y="139.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">7</text><circle cx="124" cy="196" r="9" fill="#2b2438"/><text x="124" y="199.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">8</text><circle cx="212" cy="190" r="9" fill="#2b2438"/><text x="212" y="193.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">9</text><circle cx="210" cy="214" r="9" fill="#2b2438"/><text x="210" y="217.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">10</text><circle cx="100" cy="250" r="9" fill="#2b2438"/><text x="100" y="253.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">11</text><circle cx="184" cy="262" r="9" fill="#2b2438"/><text x="184" y="265.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">12</text><circle cx="118" cy="276" r="9" fill="#2b2438"/><text x="118" y="279.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">13</text><circle cx="222" cy="280" r="9" fill="#2b2438"/><text x="222" y="283.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">14</text><circle cx="140" cy="334" r="9" fill="#2b2438"/><text x="140" y="337.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">15</text><circle cx="190" cy="340" r="9" fill="#2b2438"/><text x="190" y="343.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">16</text><circle cx="108" cy="424" r="9" fill="#2b2438"/><text x="108" y="427.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">17</text><circle cx="96" cy="466" r="9" fill="#2b2438"/><text x="96" y="469.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">18</text><circle cx="196" cy="442" r="9" fill="#2b2438"/><text x="196" y="445.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">19</text><circle cx="230" cy="452" r="9" fill="#2b2438"/><text x="230" y="455.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">20</text><circle cx="262" cy="448" r="9" fill="#2b2438"/><text x="262" y="451.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">21</text><text x="290" y="34" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#51309a">HON</text><text x="340" y="34" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#6b6478">Strokes 1–5</text><text x="290" y="54" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13.5" font-style="italic" fill="#2b2438">The essence or cause</text><text x="290" y="74" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">Across, down, sweep left, sweep right,</text><text x="290" y="91" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">then a short line low across (the root)</text><text x="290" y="124" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#51309a">SHA</text><text x="340" y="124" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#6b6478">Strokes 6–10</text><text x="290" y="144" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13.5" font-style="italic" fill="#2b2438">Coming into existence</text><text x="290" y="164" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">Across, a curve down to the left, down,</text><text x="290" y="181" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">across and down (like an n), a line across</text><text x="290" y="214" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#51309a">SHO</text><text x="340" y="214" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#6b6478">Strokes 11–14</text><text x="290" y="234" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13.5" font-style="italic" fill="#2b2438">Correctly or justly</text><text x="290" y="254" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">A line across that seals SHA, down from its</text><text x="290" y="271" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">middle, a short line down left, a short line right</text><text x="290" y="318" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#51309a">ZE</text><text x="340" y="318" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#6b6478">Strokes 15–16</text><text x="290" y="338" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13.5" font-style="italic" fill="#2b2438">Harmonizing appropriately</text><text x="290" y="358" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">A curve down to the left,</text><text x="290" y="375" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">then a curve down to the right</text><text x="290" y="414" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#51309a">NEN</text><text x="340" y="414" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#6b6478">Strokes 17–21</text><text x="290" y="434" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13.5" font-style="italic" fill="#2b2438">The heart or the thoughts, now</text><text x="290" y="454" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">Across; across then down to the left;</text><text x="290" y="471" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">then three small curves</text><rect x="286" y="500" width="294" height="54" rx="8" fill="#fff" stroke="#d6cdee"/><text x="298" y="522" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#51309a">ZE is drawn after SHO,</text><text x="298" y="541" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">but spoken before it: Hon Sha Ze Sho Nen.</text></svg></figure>
+<figure class="fig"><svg viewBox="0 0 600 580" role="img" aria-label="Hon Sha Ze Sho Nen with 21 numbered strokes, drawn top to bottom and left to right in the order HON (strokes 1 to 5), SHA (6 to 10), SHO (11 to 14), ZE (15 and 16) and NEN (17 to 21). ZE is drawn after SHO but spoken before it." xmlns="http://www.w3.org/2000/svg"><rect width="600" height="580" rx="14" fill="#efebfa"/><path d="M100 62 L210 58" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 30 L155 140" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M152 68 L100 112" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 68 L214 108" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 120 L184 118" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 158 L216 152" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M174 136 C162 178 142 204 110 226" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 188 L140 246" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 188 L198 186 L198 246" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M142 212 L194 212" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M116 248 L220 244" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M168 246 L168 318" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M134 268 L134 306" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M168 280 L206 278" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 326 C150 360 128 388 90 404" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M164 340 C184 372 206 392 238 402" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M124 426 L180 424" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 452 L186 448 C172 488 142 524 96 552" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M210 446 C186 474 188 522 216 550" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 470 C220 484 220 502 230 514" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M246 456 C260 474 260 504 244 522" fill="none" stroke="#6a3fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="62" r="9" fill="#2b2438"/><text x="86" y="65.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">1</text><circle cx="172" cy="26" r="9" fill="#2b2438"/><text x="172" y="29.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">2</text><circle cx="86" cy="112" r="9" fill="#2b2438"/><text x="86" y="115.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">3</text><circle cx="228" cy="110" r="9" fill="#2b2438"/><text x="228" y="113.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">4</text><circle cx="114" cy="126" r="9" fill="#2b2438"/><text x="114" y="129.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">5</text><circle cx="92" cy="158" r="9" fill="#2b2438"/><text x="92" y="161.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">6</text><circle cx="190" cy="136" r="9" fill="#2b2438"/><text x="190" y="139.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">7</text><circle cx="124" cy="196" r="9" fill="#2b2438"/><text x="124" y="199.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">8</text><circle cx="212" cy="190" r="9" fill="#2b2438"/><text x="212" y="193.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">9</text><circle cx="210" cy="214" r="9" fill="#2b2438"/><text x="210" y="217.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">10</text><circle cx="100" cy="250" r="9" fill="#2b2438"/><text x="100" y="253.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">11</text><circle cx="184" cy="262" r="9" fill="#2b2438"/><text x="184" y="265.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">12</text><circle cx="118" cy="276" r="9" fill="#2b2438"/><text x="118" y="279.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">13</text><circle cx="222" cy="280" r="9" fill="#2b2438"/><text x="222" y="283.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">14</text><circle cx="140" cy="334" r="9" fill="#2b2438"/><text x="140" y="337.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">15</text><circle cx="190" cy="340" r="9" fill="#2b2438"/><text x="190" y="343.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">16</text><circle cx="108" cy="424" r="9" fill="#2b2438"/><text x="108" y="427.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">17</text><circle cx="96" cy="466" r="9" fill="#2b2438"/><text x="96" y="469.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">18</text><circle cx="196" cy="442" r="9" fill="#2b2438"/><text x="196" y="445.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">19</text><circle cx="230" cy="452" r="9" fill="#2b2438"/><text x="230" y="455.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">20</text><circle cx="262" cy="448" r="9" fill="#2b2438"/><text x="262" y="451.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">21</text><text x="290" y="34" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#51309a">HON</text><text x="340" y="34" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#6b6478">Strokes 1–5</text><text x="290" y="54" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13.5" font-style="italic" fill="#2b2438">The essence or cause</text><text x="290" y="74" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">Across, down, sweep left, sweep right,</text><text x="290" y="91" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">then a short line low across (the root)</text><text x="290" y="124" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#51309a">SHA</text><text x="340" y="124" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#6b6478">Strokes 6–10</text><text x="290" y="144" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13.5" font-style="italic" fill="#2b2438">Coming into existence</text><text x="290" y="164" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">Across, a curve down to the left, down,</text><text x="290" y="181" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">across and down (like an n), a line across</text><text x="290" y="214" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#51309a">SHO</text><text x="340" y="214" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#6b6478">Strokes 11–14</text><text x="290" y="234" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13.5" font-style="italic" fill="#2b2438">Correctly or justly</text><text x="290" y="254" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">A line across that seals SHA, down from its</text><text x="290" y="271" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">middle, a short line down left, a short line right</text><text x="290" y="318" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#51309a">ZE</text><text x="340" y="318" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#6b6478">Strokes 15–16</text><text x="290" y="338" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13.5" font-style="italic" fill="#2b2438">Harmonizing appropriately</text><text x="290" y="358" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">A curve down to the left,</text><text x="290" y="375" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">then a curve down to the right</text><text x="290" y="414" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#51309a">NEN</text><text x="340" y="414" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#6b6478">Strokes 17–21</text><text x="290" y="434" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13.5" font-style="italic" fill="#2b2438">The heart or the thoughts, now</text><text x="290" y="454" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">Across; across then down to the left;</text><text x="290" y="471" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">then three small curves</text><rect x="286" y="500" width="334" height="54" rx="8" fill="#fff" stroke="#d6cdee"/><text x="298" y="522" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#51309a">ZE is drawn after SHO,</text><text x="298" y="541" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" fill="#2b2438">but spoken before it: Hon Sha Ze Sho Nen.</text></svg></figure>
 <h3>How to draw Hon Sha Ze Sho Nen</h3>
 <ul>
 <li><strong>Five kanji, 21 strokes.</strong> HON is strokes 1–5, SHA 6–10, SHO 11–14, ZE 15–16 and NEN 17–21.</li>
@@ -1334,6 +1438,7 @@ ${attunementSteps()}
 <li><strong>When touch isn't possible:</strong> someone in hospital, a person with burns, or a sleeping child.</li>
 </ul>
 <div class="callout"><strong>The Full Reiki Sandwich:</strong> <strong>Cho Ku Rei, Sei Heiki, Cho Ku Rei, Hon Sha Ze Sho Nen, Cho Ku Rei</strong>, intoning each name three times. It brings all three symbols together: Cho Ku Rei activates and seals, Sei Heiki brings harmony, and Hon Sha Ze Sho Nen carries Reiki across distance and time. You can project it from your third eye to your recipient's third eye.</div>
+${practiceBox("<p>Learn one kanji a day for five days. Then draw the whole symbol on paper 20 to 30 times, following the stroke order.</p>")}
 `;}},
 
 {title:"Distance Healing", html:function(){return `
@@ -1376,6 +1481,7 @@ ${attunementSteps()}
 <li><strong>A Reiki box:</strong> keep a small box of names and intentions written on paper, and send Reiki to the whole box during your daily practice.</li>
 </ul>
 <div class="callout">If you're working with trauma, Reiki can be a gentle companion, but it isn't a replacement for a therapist. Encourage clients (and yourself) to get professional support.</div>
+${practiceBox("<p>Ask a friend for permission, agree on a time, and send them a 15-minute distance session. Compare notes afterward.</p>")}
 `;}},
 
 {title:"The Three Pillars", html:function(){return `
@@ -1404,6 +1510,7 @@ ${attunementSteps()}
 <div class="callout">At first, you may want to combine Chiryo with the standard hand positions you'll learn in Lessons 7 to 10. As your sensitivity grows, you can let intuition lead more and more of the session.</div>
 <h3>A note on namaste</h3>
 <p>The prayer-hands gesture is also known from India as <em>namaste</em>, often understood as "the light in me honors the light in you." It's a beautiful reminder of what Reiki is: a meeting of the same life force in two people.</p>
+${practiceBox("<p>Begin every session this week with all three pillars, in order: Gassho, Reiji-ho, then Chiryo.</p>")}
 `;}},
 
 {title:"Self-Healing with the Symbols", html:function(){return lessonSelf(7);}},
@@ -1462,6 +1569,7 @@ ${attunementSteps()}
 <li>Make your space welcoming to everyone, including trans, nonbinary and queer clients. Ask for names and pronouns on your intake form.</li>
 <li>Look after yourself: schedule breaks, and don't book more sessions than you can give fully.</li>
 </ul>
+${practiceBox("<p>Run one complete session with a friend as if they were a client, from the first conversation to your notes afterward. Ask them what they'd change.</p>")}
 `;}},
 
 {title:"Reiki for Animals", html:function(){return `
@@ -1495,16 +1603,16 @@ ${attunementSteps()}
 <h3>Safety first</h3>
 <div class="callout warn">If an animal's mood changes or you feel unsafe at any point, stop, step back calmly, and continue from a distance. With unfamiliar or large animals, always start from a distance.</div>
 <p>Remember that you're often helping the animal's people too. Owners and caregivers are frequently worried or grieving, and they may welcome Reiki themselves.</p>
+${practiceBox("<p>Offer Reiki to an animal you know well. Hold out your hands, let them come to you, and stop when they move away.</p>")}
 `;}},
 
 {title:"Your Level 2 Attunement", html:function(){return `
 <div class="kicker">Lesson 14</div>
 <h2>Your Level 2 Attunement</h2>
 <p>The Level 2 attunement empowers the three symbols for you, so that when you draw them, they carry the energy of Reiki. Like Level 1, it's given by distance at an agreed time.</p>
-<div class="callout">Attunements are optional for Levels 1 and 2. You can learn from these courses without one. But if you plan to become a Reiki Master, you'll need both your Level 1 and Level 2 attunements before taking Level 3. If you haven't had your Level 1 attunement yet, mention it when you get in touch, and it can be arranged first.</div>
-<h3>Arranging your attunement</h3>
+<div class="callout">Attunements are optional for Levels 1 and 2. You can learn from these courses without one. If you haven't had your Level 1 attunement yet, mention it when you get in touch, and it can be arranged first.</div>
 ${attunementSteps()}
-<p>Attunements are a $10 minimum donation, and every $10 supports a trans or non-binary artist through ${TEACHER.business}. Once we've agreed on a time, read on to prepare.</p>
+<p>Once you've agreed on a time together, read on to prepare.</p>
 <h3>Preparing</h3>
 <ul>
 <li>In the days before, eat lightly, drink plenty of water, and cut back on alcohol and caffeine if you can.</li>
@@ -1525,6 +1633,7 @@ ${attunementSteps()}
 <li>Keep a journal. Try a distance session for a friend (with their permission) and compare notes afterward.</li>
 </ul>
 <p>If anything feels overwhelming, reach out to your teacher.</p>
+${practiceBox("<p>Give yourself a full self-healing session with the symbols every day for the 21 days after your attunement. If you're not getting one right now, keep practicing daily anyway.</p>")}
 `;}},
 
 {title:"Final Quiz", quiz:true}
@@ -1561,7 +1670,7 @@ var COURSE = {
   level: 2,
   label: "Reiki Level 2",
   certLine: "REIKI LEVEL 2 · OKUDEN",
-  nextStep: "The Level 3 Master/Teacher course includes your Reiki Master certificate. Once you have your Level 1 and Level 2 attunements, email {teacher} to ask about Level 3.",
+  nextStep: "Keep practicing with the symbols, and note your sessions in the practice log. If you have questions about going further, email {teacher}.",
   logTypes: ["Self-treatment", "Treating someone else", "Distance session", "Symbol practice", "Other"],
   logGoal: "<strong>A good rhythm:</strong> a daily self-treatment with the symbols, a few minutes of drawing the symbols from memory, and some sessions with others, in person or at a distance, always with their permission.",
   logHint: "Positions, symbols used, who you treated (first name or initials only)"
@@ -1610,22 +1719,23 @@ function makeCode(){
   var s="";for(var k=0;k<bits.length;k+=5)s+=B32[parseInt(bits.substr(k,5),2)];
   return "L"+COURSE.level+"-"+s.match(/.{1,4}/g).join("-");
 }
-function readCode(code){
+function readCode(code,lvl,cnt){
+  lvl=lvl||COURSE.level;cnt=cnt||lessonCount();
   code=String(code||"").toUpperCase().replace(/\s+/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");
   var m=code.match(/^1(\d)-?([0-9A-Z-]+)$/);
-  if(!m)return {err:"That doesn't look like a resume code. It should start with L"+COURSE.level+"-."};
-  if(parseInt(m[1],10)!==COURSE.level)return {err:"That code is for Reiki Level "+m[1]+". Please enter it in the Level "+m[1]+" course."};
+  if(!m)return {err:"That doesn't look like a resume code. It should start with L"+lvl+"-."};
+  if(parseInt(m[1],10)!==lvl)return {err:"That code is for Reiki Level "+m[1]+". Please enter it in the Level "+m[1]+" course."};
   var body=m[2].replace(/-/g,""),bits="";
   for(var i=0;i<body.length;i++){var x=B32.indexOf(body[i]);if(x<0)return {err:"That code has a character that isn't used in resume codes. Please check it and try again."};bits+=("00000"+x.toString(2)).slice(-5);}
   var bytes=[];for(var k=0;k+8<=bits.length;k+=8)bytes.push(parseInt(bits.substr(k,8),2));
   if(bytes.length<5)return {err:"That code is too short. Please check it and try again."};
   var n=bytes[1],need=4+Math.ceil(n/8)+1;
-  if(n!==lessonCount())return {err:"This code is from an earlier version of the course, which had a different number of lessons. Please mark your completed lessons again; your practice log isn't affected."};
+  if(n!==cnt)return {err:"This code is from an earlier version of the course, which had a different number of lessons. Please click Next through your completed lessons again; your practice log isn't affected."};
   if(bytes.length<need)return {err:"That code is too short. Please check it and try again."};
   if(body.length!==Math.ceil(need*8/5)||/1/.test(bits.slice(need*8)))return {err:"That code didn't check out. Please check for typos and try again."};
   bytes=bytes.slice(0,need);
   var sum=0;for(var q=0;q<need-1;q++)sum=(sum*31+bytes[q])%251;
-  if(sum!==bytes[need-1]||bytes[0]!==COURSE.level)return {err:"That code didn't check out. Please check for typos and try again."};
+  if(sum!==bytes[need-1]||bytes[0]!==lvl)return {err:"That code didn't check out. Please check for typos and try again."};
   var v=[];for(var i2=0;i2<n;i2++){if(bytes[4+Math.floor(i2/8)]&(1<<(i2%8)))v.push(i2);}
   return {v:v,cur:bytes[2],best:bytes[3]===255?null:bytes[3]};
 }
@@ -1653,43 +1763,34 @@ function renderNav(){
     var done=l.quiz?passed():isDone(i),locked=l.quiz&&!allDone();
     b.className=(done?"done":"")+(view==="lesson"&&i===state.cur?" active":"");
     if(view==="lesson"&&i===state.cur)b.setAttribute("aria-current","page");
-    b.innerHTML='<span class="dot" aria-hidden="true">'+(done?"✓":"")+'</span><span>'+l.title+(locked?' <span aria-hidden="true">🔒</span><span class="sr">(locked until every lesson is complete)</span>':'')+(done?'<span class="sr"> (complete)</span>':'')+'</span>';
+    b.innerHTML='<span class="dot" aria-hidden="true">'+(done?"✓":"")+'</span><span>'+l.title+(locked?' <span aria-hidden="true">(locked)</span><span class="sr">(locked until every lesson is complete)</span>':'')+(done?'<span class="sr"> (complete)</span>':'')+'</span>';
     b.onclick=function(){go(i,true);closeMenu();};
     nav.appendChild(b);
   });
+  nav.insertAdjacentHTML("beforeend",'<div class="navlinks"><a href="./">All courses</a><a href="https://www.branchlight.net/">Branchlight home</a></div>');
   var doneN=state.v.length;
   document.getElementById("fill").style.width=Math.round((doneN+(passed()?1:0))/LESSONS.length*100)+"%";
   document.getElementById("prog").textContent=doneN+" of "+lessonCount()+" lessons complete"+(state.best!==null?" · Best quiz "+state.best+"%":"");
 }
-function setColors(i){var c=col(i),root=document.documentElement.style;root.setProperty("--c",c[0]);root.setProperty("--c-deep",c[1]);root.setProperty("--c-soft",c[2]);}
+function setColors(i){var c=col(i),root=document.documentElement.style;root.setProperty("--c",c[0]);root.setProperty("--c-deep",c[1]);root.setProperty("--c-soft",c[2]);
+  root.setProperty("--climb",Math.round(92-92*i/(LESSONS.length-1))+"%");content.setAttribute("data-l",i);}
+function fitFigures(){content.querySelectorAll(".fig svg[viewBox]").forEach(function(s){
+  var vb=s.getAttribute("viewBox").split(/\s+/).map(Number),x=0;
+  s.querySelectorAll("text").forEach(function(t){try{var b=t.getBBox();x=Math.max(x,b.x+b.width);}catch(e){}});
+  if(x>vb[0]+vb[2]-14){var w=Math.ceil(x+20-vb[0]);s.querySelectorAll("rect").forEach(function(r){if(+r.getAttribute("width")===vb[2])r.setAttribute("width",w);});vb[2]=w;s.setAttribute("viewBox",vb.join(" "));}
+});}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitFigures();});
 function focusTop(){mainEl.scrollTop=0;window.scrollTo(0,0);var h=content.querySelector("h2");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}
-function completeBox(i){
-  var d=isDone(i);
-  return '<div class="complete-box'+(d?' is-done':'')+'"><div><strong>'+(d?'Lesson complete ✓':'Finished this lesson?')+'</strong><br><span>'+(d?'Nice work. You can unmark it if you want to come back to it.':'Click <strong>Next</strong> below and this lesson is marked complete automatically. All lessons must be complete before the final quiz.')+'</span></div>'
-    +'<button class="btn'+(d?' secondary':'')+'" id="markBtn" aria-pressed="'+d+'">'+(d?'Unmark':'Mark complete')+'</button></div>';
-}
 function go(i,userNav){
   view="lesson";state.cur=i;
   var l=LESSONS[i];setColors(i);
   if(l.quiz){ if(allDone())renderQuiz(); else renderLocked(); }
   else{
-    content.innerHTML=l.html()+completeBox(i);
-    bindMark(i);
+    content.innerHTML=l.html();fitFigures();
   }
   document.title=l.title+" · "+COURSE.label;
   updateFooter();renderNav();save();
   if(userNav)focusTop();
-}
-function bindMark(i){
-  document.getElementById("markBtn").onclick=function(){
-    var k=state.v.indexOf(i);
-    if(k>=0)state.v.splice(k,1); else state.v.push(i);
-    save();renderNav();
-    content.querySelector(".complete-box").outerHTML=completeBox(i);
-    bindMark(i);
-    document.getElementById("markBtn").focus();
-    toast(isDone(i)?"Lesson marked complete.":"Lesson unmarked.");
-  };
 }
 function updateFooter(){
   var i=state.cur,fn=document.querySelector(".footer-nav");
@@ -1697,20 +1798,20 @@ function updateFooter(){
   document.getElementById("prevBtn").disabled=(i===0);
   var nb=document.getElementById("nextBtn");
   nb.style.visibility=(i===LESSONS.length-1)?"hidden":"visible";
-  nb.textContent=(i+1<LESSONS.length&&LESSONS[i+1].quiz)?"Go to quiz →":"Next →";
+  nb.textContent=(i+1<LESSONS.length&&LESSONS[i+1].quiz)?"Go to quiz":"Next";
 }
 function renderLocked(){
   var miss=[];for(var i=0;i<lessonCount();i++){if(!isDone(i))miss.push(i);}
   var h='<div class="kicker">Assessment</div><h2>Final Quiz</h2><div class="callout warn"><strong>Almost there.</strong> The quiz unlocks once every lesson is complete. You have '+miss.length+' lesson'+(miss.length===1?'':'s')+' left:</div><ul class="todo">';
   miss.forEach(function(i){h+='<li><button class="linkbtn" data-go="'+i+'">'+LESSONS[i].title+'</button></li>';});
-  h+='</ul><p>Open each one and click <strong>Next</strong> at the end, or use the <strong>Mark complete</strong> button.</p>';
+  h+='</ul><p>Open each one and click <strong>Next</strong> at the end.</p>';
   content.innerHTML=h;
   content.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){go(+b.getAttribute("data-go"),true);};});
 }
 
 /* ===== Quiz ===== */
 function renderQuiz(){
-  var h='<div class="kicker">Assessment</div><h2>Final Quiz</h2><p>Answer all '+QUIZ.length+' questions. You need '+PASS_MARK+'% to pass, and you can retake the quiz as many times as you like.</p><label for="learnerName" style="display:block;font:15px system-ui,sans-serif;margin:14px 0 4px">Your name (shown on your results)</label><input id="learnerName" type="text" autocomplete="name" value="'+esc(state.name)+'" style="width:100%;max-width:360px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:16px system-ui,sans-serif">';
+  var h='<div class="kicker">Assessment</div><h2>Final Quiz</h2><p>This checks that you know the how-to. Practicing is still what you need to do.</p><p>Answer all '+QUIZ.length+' questions. You need '+PASS_MARK+'% to pass, and you can retake the quiz as many times as you like.</p><label for="learnerName" style="display:block;font:15px var(--f);margin:14px 0 4px">Your name (shown on your results)</label><input id="learnerName" type="text" autocomplete="name" value="'+esc(state.name)+'" style="width:100%;max-width:360px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:16px var(--f)">';
   QUIZ.forEach(function(q,qi){
     h+='<fieldset class="q" id="q'+qi+'"><legend>'+(qi+1)+'. '+q.q+'</legend>';
     q.a.forEach(function(a,ai){h+='<label><input type="radio" name="q'+qi+'" value="'+ai+'"> '+a+'</label>';});
@@ -1744,13 +1845,13 @@ function gradeQuiz(){
     var who=esc(state.name);
     var d=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
     var sessions=state.log.length;
-    r.innerHTML='<div class="cert"><div class="meta">'+COURSE.certLine+'</div><div class="big">✦ Passed with '+score+'% ✦</div>'
+    r.innerHTML='<div class="cert"><div class="meta">'+COURSE.certLine+'</div><div class="big">Passed with '+score+'%</div>'
       +(who?'<div style="font-size:19px">'+who+'</div>':'')
       +'<div class="meta">Completed '+d+' · Taught by '+TEACHER.name+', Reiki Master</div>'
       +(sessions?'<div class="meta">Practice sessions logged: '+sessions+'</div>':'')+'</div>'
-      +'<h3>Congratulations! Here\'s your next step</h3><p>Take a screenshot of the box above, then follow these steps to arrange your attunement:</p>'
+      +'<h3>Now keep practicing</h3><p class="through">You have the how-to. The rest comes from your hands.</p><p>Take a screenshot of the box above to keep.</p><div class="callout">'+COURSE.logGoal+'</div><p><button class="btn" data-open-log="1">Log a practice session</button></p>'
       +attunementSteps()
-      +'<div class="callout"><strong>What\'s next:</strong> '+COURSE.nextStep.replace("{teacher}",esc(TEACHER.name))+'</div>';
+      +'<div class="callout"><strong>What\'s next:</strong> '+COURSE.nextStep.replace("{teacher}",esc(TEACHER.name)).replace("{code}",makeCode())+'</div>';
   } else {
     r.innerHTML="You scored "+score+"%. You need "+PASS_MARK+"% to pass. Review the feedback above and try again.<br><button class='btn' style='margin-top:12px' id='retakeBtn'>Retake quiz</button>";
     document.getElementById("retakeBtn").onclick=function(){renderQuiz();focusTop();};
@@ -1775,7 +1876,7 @@ function showProgress(){
    +'<h3>Back up everything, including your practice log</h3><p>Your practice log notes are too long to fit in a code. Download a progress file to keep a copy or move everything to another device.</p>'
    +'<p><button class="btn secondary" id="dlBtn">Download progress file</button> <label class="btn secondary filebtn">Restore from file<input type="file" id="fileIn" accept=".json,application/json"></label></p><p class="form-msg" id="fileMsg" role="alert"></p>'
    +'<h3>Start over</h3><p>Clear all progress and your practice log from this browser.</p><p><button class="btn secondary danger" id="resetBtn">Reset everything</button></p><p class="form-msg" id="resetMsg" role="alert"></p>'
-   +'<p><button class="btn" id="backBtn">← Back to the lessons</button></p>';
+   +'<p><button class="btn" id="backBtn">Back to the lessons</button></p>';
   content.innerHTML=h;focusTop();
   document.getElementById("copyCode").onclick=function(){copyText(code,"Resume code copied.");};
   document.getElementById("useCode").onclick=function(){
@@ -1848,7 +1949,7 @@ function showLog(){
     });
     h+='</ol>';
   }
-  h+='<p class="no-print"><button class="btn" id="backBtn2">← Back to the lessons</button></p>';
+  h+='<p class="no-print"><button class="btn" id="backBtn2">Back to the lessons</button></p>';
   content.innerHTML=h;focusTop();
   document.getElementById("toProgress").onclick=showProgress;
   document.getElementById("logForm").onsubmit=function(ev){
@@ -1895,9 +1996,44 @@ menuBtn.onclick=function(){var o=nav.classList.toggle("open");menuBtn.setAttribu
 document.getElementById("logBtn").onclick=showLog;
 document.getElementById("progressBtn").onclick=showProgress;
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&nav.classList.contains("open")){closeMenu();menuBtn.focus();}});
+/* ===== Level 1 first =====
+   Opens when Level 1's quiz has been passed in this browser, when someone enters
+   a finished Level 1 resume code, or for anyone who already started Level 2. */
+var L1_LESSONS=13,OPEN_KEY="reiki-l2-open";
+function readStore(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}}
+function l1Code(c){if(!c)return {err:"Enter your code first."};var r=readCode(c,1,L1_LESSONS);if(r.err)return r;return (r.v.length===L1_LESSONS&&r.best>=PASS_MARK)?r:{err:"That code shows Level 1 isn't finished yet. Complete the lessons and pass the quiz, then use your new code."};}
+function start(){
+  try{localStorage.setItem(OPEN_KEY,"1");}catch(e){}
+  document.body.classList.remove("gated");
+  if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+  go(Math.min(state.cur,LESSONS.length-1),false);
+  if(hadSaved&&(state.v.length||state.log.length))toast("Welcome back. You're on: "+LESSONS[state.cur].title+".");
+}
+function renderGate(){
+  var s=readStore("reiki-course-l1-v1"),n=s&&Array.isArray(s.v)?s.v.length:0;
+  document.body.classList.add("gated");setColors(0);document.title="Finish Level 1 first · "+COURSE.label;
+  content.innerHTML='<h2>Finish Level 1 first</h2><p class="through">Level 2 builds on what your hands already know.</p>'
+    +'<p>'+(n>=L1_LESSONS?'You\'ve completed every Level 1 lesson. Pass the final quiz and Level 2 opens.':n?'You\'ve completed '+n+' of '+L1_LESSONS+' Level 1 lessons. Finish them and pass the quiz, and Level 2 opens.':'Complete the Level 1 lessons and pass the quiz, and Level 2 opens.')+'</p>'
+    +'<p><a class="btn" href="reiki-level-1.html">'+(n?'Continue Level 1':'Start Level 1')+'</a></p>'
+    +'<h3>Finished Level 1 on another device?</h3><p>Enter the resume code from <strong>My progress</strong>. A Level 2 code works too.</p>'
+    +'<div class="codebox"><label class="sr" for="gateIn">Resume code</label><input id="gateIn" type="text" placeholder="L1-XXXX-XXXX" autocomplete="off" spellcheck="false"><button class="btn secondary" id="gateBtn">Open Level 2</button></div><p class="form-msg" id="gateMsg" role="alert"></p>'
+    +'<h3>Learned Level 1 somewhere else?</h3><p>Email Luke at <a href="mailto:'+TEACHER.email+'?subject='+encodeURIComponent("Reiki Level 2 access")+'">'+TEACHER.email+'</a>.</p>';
+  function tryCode(){
+    var c=document.getElementById("gateIn").value.trim(),m=document.getElementById("gateMsg"),r;
+    if(/^[lLiI1]2/.test(c)){r=readCode(c);if(!r.err){state.v=r.v;state.cur=Math.min(r.cur,LESSONS.length-1);state.best=r.best;}}else r=l1Code(c);
+    if(r.err){m.className="form-msg bad";m.textContent=r.err;return;}
+    start();focusTop();toast("Level 2 is open.");
+  }
+  document.getElementById("gateBtn").onclick=tryCode;
+  document.getElementById("gateIn").onkeydown=function(e){if(e.key==="Enter")tryCode();};
+}
 load();
-go(Math.min(state.cur,LESSONS.length-1),false);
-if(hadSaved&&(state.v.length||state.log.length))toast("Welcome back. You're on: "+LESSONS[state.cur].title+".");
+(function(){
+  var s=readStore("reiki-course-l1-v1"),open=false;
+  try{open=localStorage.getItem(OPEN_KEY)==="1";}catch(e){}
+  if(open||state.v.length||state.log.length||(s&&s.best>=PASS_MARK)||(location.hash.length>1&&!l1Code(location.hash.slice(1)).err))start();
+  else renderGate();
+})();
 </script>
 </body>
 </html>

@@ -1,83 +1,214 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Free, illustrated Reiki Levels 1 and 2 courses, with a separately enrolled Reiki Master course.">
-  <meta name="theme-color" content="#2b2438">
-  <title>Learn Reiki — Shoden &amp; Okuden</title>
-  <style>
-    :root {color-scheme:light;--ink:#2b2438;--muted:#625b6a;--line:#e6dfd8;--cream:#faf7f2;--rainbow:linear-gradient(90deg,#d64541,#f08a24,#f4b400,#2fa36b,#2e86de,#3c4fc6,#9b3fb5)}
-    * {box-sizing:border-box}
-    body {margin:0;background:var(--cream);color:var(--ink);font:17px/1.65 Georgia,"Times New Roman",serif}
-    .rainbow {height:7px;background:var(--rainbow)}
-    main {max-width:1050px;margin:auto;padding:clamp(28px,6vw,70px) 22px 70px}
-    .kicker {font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#64516e}
-    h1 {font-size:clamp(42px,7vw,76px);line-height:1.1;font-weight:normal;margin:17px 0 16px;letter-spacing:-.025em}
-    .intro {max-width:730px;font-size:19px;color:#484253;margin:0 0 38px}
-    .cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-    .card {display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:12px;padding:25px;min-height:285px;box-shadow:0 8px 30px rgba(43,36,56,.04)}
-    .level {font:700 12px/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5d5764}
-    h2 {font-size:30px;font-weight:normal;line-height:1.18;margin:15px 0 7px}
-    .sub {color:#665d6b;font-style:italic;margin:0 0 15px}
-    .card p {margin:0 0 24px;color:#443d4c}
-    .card a {display:inline-flex;justify-content:center;align-items:center;align-self:start;margin-top:auto;border-radius:7px;background:var(--ink);color:#fff;padding:12px 19px;font:600 14px/1.2 system-ui,sans-serif;text-decoration:none}
-    a:hover {text-decoration:underline}
-    a:focus-visible {outline:3px solid #0074d9;outline-offset:4px}
-    .next-step {margin-top:36px;background:#fff;border:1px solid var(--line);border-left:6px solid #b8ceb5;border-radius:12px;padding:clamp(22px,4vw,32px);box-shadow:0 8px 30px rgba(43,36,56,.04)}
-    .next-step h2 {margin:12px 0 13px;font-size:clamp(27px,4vw,35px)}
-    .next-step p {max-width:800px;margin:0 0 14px}
-    .contribution {font:600 16px/1.6 system-ui,sans-serif;color:var(--ink)}
-    .paybox{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:8px 0 4px}
-    .paybox img{width:180px;height:180px;border:1px solid #e3ddd3;border-radius:10px;background:#fff}
-    .paybox p{margin:0;max-width:22em}
-    .next-step .site-link {display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:var(--ink);color:#fff;padding:13px 20px;text-decoration:none;font:600 14px/1.4 system-ui,sans-serif;margin-top:5px}
-    .next-step .fine-print {color:var(--muted);font:13px/1.6 system-ui,sans-serif;margin-top:13px;margin-bottom:0}
-    .contribution-options {padding-left:23px;margin:8px 0 20px}
-    .next-step h3 {margin:22px 0 10px;font-size:21px}
-    .next-step ol {padding-left:23px;margin:8px 0 18px}
-    .next-step li {margin-bottom:7px}
-    footer {border-top:1px solid var(--line);margin-top:45px;padding-top:24px;color:var(--muted);font:14px/1.7 system-ui,sans-serif}
-    @media(max-width:780px){.cards{grid-template-columns:1fr}.card{min-height:0}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Illustrated, self-paced Reiki Level 1 and Level 2 courses from Branchlight Reiki, free while they're in beta.">
+<meta name="theme-color" content="#0c0c0d">
+<title>Learn Reiki | Branchlight Reiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Same colors, type and buttons as the Branchlight homepage */
+:root{
+  color-scheme:dark;
+  --charcoal:#2c2c2e; --black:#0c0c0d; --bone:#ebebe6; --ash:#c9c9c4;
+  --lime:#bde338; --blue:#5bcefa;
+  --pw:max(104vw,1150px);
+  --pin:min(var(--pw)*.70,1020px);
+}
+*{box-sizing:border-box}
+html{background:var(--black)}
+body{margin:0;background:var(--charcoal);color:var(--bone);overflow-x:hidden;
+  font:400 19px/1.55 "Courier Prime","Courier New",Courier,monospace}
+h1,h2,p{margin:0}
+h2{font-size:clamp(27px,3.4vw,40px);line-height:1.12;text-wrap:balance}
+.wrap{position:relative;width:min(1080px,100% - 48px);margin:0 auto}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.btn{display:inline-block;padding:15px 26px 12px;border-radius:3px;background:var(--lime);color:var(--black);
+  font-weight:700;font-size:19px;line-height:1.2;text-decoration:none}
+.btn:hover{background:var(--bone)}
+.btn.second{background:var(--bone)}
+.btn.second:hover{background:var(--lime)}
+
+.top{background:var(--black)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 32px;padding:20px 0 16px}
+.top a{color:var(--bone);text-decoration:none}
+.top a:hover{color:var(--lime)}
+.brand{font-size:23px;font-weight:700;letter-spacing:-.03em}
+.top nav{display:flex;flex-wrap:wrap;gap:2px 28px;font-size:17px}
+.top nav a{padding:6px 0}
+.top [aria-current]{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:2px;text-underline-offset:6px}
+
+.photo-bg{position:absolute;left:50%;width:var(--pw);height:calc(var(--pw)*1.3279);
+  margin-left:calc(var(--pw)*-.516);background:url(tree.webp) 0 0/100% 100% no-repeat}
+.hero{position:relative;overflow:hidden;padding:clamp(56px,7vw,96px) 0 88px;background:var(--black)}
+.hero .photo-bg{top:calc(var(--pw)*-.10);filter:brightness(.62)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(44,44,46,.12) 45%,var(--charcoal) 98%)}
+.hero .wrap{z-index:1}
+h1{font-size:clamp(41px,8vw,92px);line-height:.95;font-weight:700;letter-spacing:-.05em;text-wrap:balance}
+.hero p{margin-top:30px;max-width:34em}
+.hero h1,.hero p{text-shadow:0 0 14px rgba(12,12,13,.95),0 0 3px rgba(12,12,13,.9)}
+
+.path{padding:16px 0 104px}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.level{padding:36px 36px 38px;background:var(--black)}
+.level h2{font-size:clamp(24px,2.9vw,35px)}
+.level p{margin-top:18px}
+.level .state{color:var(--lime);font-weight:700}
+.start{margin-top:36px}
+.again{display:inline-block;margin:14px 0 0 24px;color:var(--bone);text-underline-offset:4px}
+.again:hover{color:var(--lime)}
+[hidden]{display:none!important}
+
+.below{position:relative;background:var(--black)}
+.crop{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+.crop .photo-bg{top:calc(var(--pin) - var(--pw)*1.06)}
+.crop::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:200px;background:linear-gradient(var(--charcoal),rgba(44,44,46,0))}
+.crop::after{content:"";position:absolute;left:0;right:0;top:calc(var(--pin) - var(--pw)*.10);bottom:0;
+  background:linear-gradient(rgba(12,12,13,0),rgba(12,12,13,.86) 130px,var(--black) calc(var(--pw)*.34))}
+.pin{min-height:var(--pin);padding-top:72px}
+.donate{display:flex;gap:44px;align-items:center;justify-content:space-between;width:min(800px,100%);margin:0 auto;padding:44px 48px;background:var(--bone);color:var(--black)}
+.donate h2{font-size:clamp(27px,3.5vw,36px)}
+.donate p{margin:16px 0 24px}
+.donate .btn{background:var(--black);color:var(--bone)}
+.donate .btn:hover{background:var(--lime);color:var(--black)}
+.donate img{flex:none;padding:0;background:#fff}
+.beta{background:var(--lime);color:var(--black);font-weight:700;padding:11px 0 8px}
+.beta .wrap{display:block}
+.zines{margin-bottom:96px}
+.zines ul{display:grid;grid-template-columns:repeat(3,minmax(0,250px));gap:36px 32px;margin:36px 0 0;padding:0;list-style:none}
+.zines li a{display:block;color:var(--bone);text-decoration:none;line-height:1.35}
+.zines li img{display:block;width:100%;height:auto;margin-bottom:14px}
+.zines strong{display:block;text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:4px}
+.zines li a:hover strong{color:var(--lime);text-decoration-color:var(--lime)}
+.zines li span{display:block;margin-top:6px;font-size:16px;color:var(--ash)}
+.zines .note{margin-top:26px;font-size:16px;color:var(--ash)}
+footer{padding:10px 0 48px}
+footer h2+p{margin-top:18px;max-width:38em}
+footer .btn{margin-top:28px}
+.contact{margin-top:80px}
+.contact a{color:var(--lime);font-size:clamp(20px,2.6vw,28px);font-weight:700;text-underline-offset:6px;text-decoration-thickness:2px}
+.contact a:hover{color:var(--bone)}
+.fine{max-width:54em;margin-top:64px;font-size:15px;line-height:1.5;color:var(--ash)}
+.fine a{color:inherit;text-underline-offset:3px}
+.fine+.fine{margin-top:18px}
+
+@media (max-width:820px){
+  body{font-size:18px}
+  .wrap{width:calc(100% - 40px)}
+  .levels{grid-template-columns:minmax(0,1fr);gap:20px}
+  .path{padding-bottom:72px}
+  .again{margin-left:0;display:block}
+  .level{padding:28px 24px 30px}
+}
+@media (max-width:600px){
+  :root{--pw:860px;--pin:745px}
+  .donate{padding:38px 24px 36px}
+  .donate img{display:none}
+  .pin{padding-top:56px}
+  .zines ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
+  .hero{padding-bottom:56px}
+  .hero .photo-bg{top:-60px}
+  .btn{padding-left:18px;padding-right:18px;font-size:17px}
+}
+/* zines sit in the roots */
+.pin{min-height:0;padding-bottom:84px}
+.crop::after{top:calc(var(--pin) - var(--pw)*.42);background:linear-gradient(rgba(12,12,13,0),rgba(12,12,13,.36) 150px,rgba(12,12,13,.42) calc(var(--pw)*.36),var(--black) calc(var(--pw)*.60))}
+.zines h2,.zines>p,.zines strong,.zines li span{text-shadow:0 0 12px var(--black),0 0 4px var(--black),0 0 2px var(--black)}
+.zines li span,.zines .note{color:var(--bone)}
+@media (max-width:600px){.pin{padding-bottom:56px}.crop::after{top:400px}}
+/* tighter footer */
+.zines{margin-bottom:52px}
+.contact{margin-top:48px}
+.contact h2+p{margin-top:12px}
+.fine{margin-top:44px}
+.fine+.fine{margin-top:14px}
+</style>
 </head>
 <body>
-<div class="rainbow" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://www.branchlight.net/">Branchlight Reiki</a>
+    <nav aria-label="Site">
+      <a href="https://www.branchlight.net/">Home</a>
+      <a href="./" aria-current="page">Courses</a>
+      <a href="https://www.branchlight.net/book-online">Book Online</a>
+    </nav>
+  </div>
+</header>
+<p class="beta"><span class="wrap">Reiki Levels 1 and 2 are free while they're in beta.</span></p>
 <main>
-  <div class="kicker">A journey through Reiki</div>
-  <h1>Learn Reiki, one level at a time.</h1>
-  <p class="intro">Begin with free, self-paced Reiki Levels 1 and 2, taught by Luke Allis. Each level includes illustrated lessons, quick checks as you go, a practice log and a final knowledge quiz, and your progress saves as you learn.</p>
-  <section class="cards" aria-label="Available Reiki courses">
-    <article class="card" style="--accent:#d64541">
-      <div class="level">Level 1</div>
-      <h2>Shoden</h2>
-      <p class="sub">First teachings</p>
-      <p>The foundations: what Reiki is, its history, the Five Principles and the chakras, with illustrated step-by-step self-treatment, table and chair sessions for family and friends.</p>
-      <a href="reiki-level-1.html">Start Level 1 →</a>
-    </article>
-    <article class="card" style="--accent:#2fa36b">
-      <div class="level">Level 2</div>
-      <h2>Okuden</h2>
-      <p class="sub">Inner teachings</p>
-      <p>The three sacred symbols and distance healing, plus illustrated sessions for treating others and a library of targeted hand positions.</p>
-      <a href="reiki-level-2.html">Explore Level 2 →</a>
-    </article>
+  <section class="hero">
+    <div class="photo-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1>Learn Reiki, one level at a time.</h1>
+      <p>Begin with self-paced Reiki Levels 1 and 2, taught by Luke Allis. The illustrated lessons, quick checks and final knowledge quiz give you the how-to. Practicing is what you actually need to do, so every lesson ends with something to try and a log to track it. Your progress saves as you go.</p>
+    </div>
   </section>
-  <section class="next-step" id="reiki-master" aria-labelledby="master-title">
-    <div class="kicker">Continue your Reiki journey</div>
-    <h2 id="master-title">Reiki Level 3 · Shinpiden</h2>
-    <p><em>Reiki Master / Teacher training</em></p>
-    <p>Reiki Levels 1 and 2 are free. Level 3 is a separate, self-paced Reiki Master course with interactive lessons, a final knowledge quiz, your Master attunement by arrangement, and a Reiki Master certificate.</p>
-    <h3>Minimum donation: $33.33</h3>
-    <p>Pay <strong>directly through PayPal</strong> using the QR code below. The minimum donation is <strong>$33.33</strong>, and it includes the Master attunement and certificate.</p>
-    <div class="paybox"><a href="https://www.paypal.com/ncp/payment/6GCYK9SSK4FEC" target="_blank" rel="noopener"><img src="paypal-qr.png" width="180" height="180" alt="PayPal QR code for the Reiki Master online course"></a><p><strong>Scan this code with your phone's camera</strong> to pay with PayPal, or <a href="https://www.paypal.com/ncp/payment/6GCYK9SSK4FEC" target="_blank" rel="noopener">tap here to pay</a>.</p></div>
-    <h3>After you pay</h3>
-    <p>Send a screenshot of your payment to <a href="mailto:editor@theblackrootpress.com?subject=Reiki%20Master%20payment">editor@theblackrootpress.com</a>, and Luke will send you access to the Reiki Master classroom.</p>
-    <h3>Already have access?</h3>
-    <p><a class="site-link" href="https://www.theblackrootpress.com/reiki-master-classroom-shinpiden" target="_blank" rel="noopener noreferrer">Enter the Reiki Master Classroom ↗</a></p>
-    <p class="fine-print">The classroom requires a password. Please do not share your classroom password, provide access to others, or copy or redistribute course materials. Reiki Level 1 and Level 2 attunements are prerequisites for receiving the Master attunement.</p>
+  <section class="wrap path" aria-label="The course">
+    <div class="levels">
+      <article class="level">
+        <h2>Reiki Level&nbsp;1 (beta)</h2>
+        <p>The foundations: what Reiki is, its history, the Five Principles and the chakras, with illustrated step-by-step self-treatment, table and chair sessions for family and friends.</p>
+      </article>
+      <article class="level">
+        <h2>Reiki Level&nbsp;2 (beta)</h2>
+        <p>The three sacred symbols and distance healing, plus illustrated sessions for treating others and a library of targeted hand positions.</p>
+        <p class="state" id="l2state">Opens when you finish Level 1.</p>
+      </article>
+    </div>
+    <p class="start"><a class="btn" id="go" href="reiki-level-1.html">Get started</a> <a class="again" id="again" href="reiki-level-1.html" hidden>Go back to Level 1</a></p>
   </section>
-  <footer>These courses are educational and do not replace medical care. Lessons and knowledge quizzes are available online; attunement arrangements are described within the courses. Progress on the free courses saves in your browser, and you can carry it to another device with a resume code.</footer>
 </main>
+<div class="below">
+  <div class="crop" aria-hidden="true"><div class="photo-bg"></div></div>
+  <div class="wrap pin">
+    <section class="donate">
+      <div>
+        <h2>Free for now. Donations welcome.</h2>
+        <p>Donations go to paying trans and nonbinary artists for their work and keeping submissions free at The Black Root Press.</p>
+        <a class="btn" href="https://www.paypal.com/donate/?hosted_button_id=F3TX23AYLKTEE&amp;source=qr" target="_blank" rel="noopener">Donate through PayPal</a>
+      </div>
+      <img src="donate-qr.png" width="188" height="188" alt="QR code for donating through PayPal">
+    </section>
+  </div>
+  <footer class="wrap">
+    <section class="zines">
+      <h2>Keep the <span style="white-space:nowrap">how-to</span> beside you</h2>
+      <p>Companion manuals and a pocket reference, for when your hands are busy practicing.</p>
+      <ul>
+        <li><a href="https://zinesforever.com/z/reiki-level-1-manual" target="_blank" rel="noopener"><img src="cover-level-1-manual.webp" alt="" width="460" height="712"><strong>Reiki Level 1 Manual</strong><span>Shoden, First Degree. 78 pages.</span></a></li>
+        <li><a href="https://zinesforever.com/z/reiki-level-2-manual" target="_blank" rel="noopener"><img src="cover-level-2-manual.webp" alt="" width="460" height="712"><strong>Reiki Level 2 Manual</strong><span>Okuden, Second Degree. 64 pages.</span></a></li>
+        <li><a href="https://zinesforever.com/z/reiki-hand-positions-a-pocket-reference" target="_blank" rel="noopener"><img src="cover-hand-positions.webp" alt="" width="460" height="712"><strong>Reiki Hand Positions</strong><span>28 positions, illustrated. Free to download.</span></a></li>
+      </ul>
+      <p class="note">The manuals go with the courses. Reading one isn't Reiki training, an attunement, or certification.</p>
+    </section>
+    <h2>Part of Branchlight Reiki</h2>
+    <p>Reiki beyond the binary. Meet Luke, book a session, or read the Reiki zines on the homepage.</p>
+    <a class="btn second" href="https://www.branchlight.net/">Back to Branchlight</a>
+    <section class="contact">
+      <h2>Questions? Contact Luke</h2>
+      <p><a href="mailto:luke@branchlight.net">luke@branchlight.net</a></p>
+    </section>
+    <p class="fine">These courses are educational and do not replace medical care. Lessons and knowledge quizzes are available online; attunement arrangements are described within the courses. Progress on the free courses saves in your browser, and you can carry it to another device with a resume code.</p>
+    <p class="fine">© 2026 Branchlight: Reiki &amp; Spiritual Education. All rights reserved. Dedicated to inclusive spiritual growth. Luke also runs <a href="https://www.theblackrootpress.com/">The Black Root Press</a>.</p>
+  </footer>
+</div>
+<script>
+/* The button picks up where this browser left off. */
+(function(){
+  function read(k){try{return JSON.parse(localStorage.getItem(k)||"null")||{};}catch(e){return {};}}
+  var a=read("reiki-course-l1-v1"),b=read("reiki-course-l2-v1"),open=false,go=document.getElementById("go"),st=document.getElementById("l2state");
+  try{open=localStorage.getItem("reiki-l2-open")==="1";}catch(e){}
+  var began=((b.v||[]).length||(b.log||[]).length)>0;
+  if(open||began||a.best>=80){
+    go.href="reiki-level-2.html";go.textContent=began?"Continue Level 2":"Start Level 2";
+    st.textContent=began?((b.v||[]).length+" of 15 lessons complete."):"Level 2 is open.";
+    document.getElementById("again").hidden=false;
+  }else if((a.v||[]).length){go.textContent="Continue Level 1";}
+})();
+</script>
 </body>
 </html>
