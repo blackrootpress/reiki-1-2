@@ -1768,7 +1768,7 @@ function renderNav(){
     b.onclick=function(){go(i,true);closeMenu();};
     nav.appendChild(b);
   });
-  nav.insertAdjacentHTML("beforeend",'<div class="navlinks"><a href="./">All courses</a><a href="https://www.branchlight.net/">Branchlight home</a></div>');
+  nav.insertAdjacentHTML("beforeend",'<div class="navlinks"><a href="https://www.branchlight.net/reiki-courses">All courses</a><a href="https://www.branchlight.net/">Branchlight home</a></div>');
   var doneN=state.v.length;
   document.getElementById("fill").style.width=Math.round((doneN+(passed()?1:0))/LESSONS.length*100)+"%";
   document.getElementById("prog").textContent=doneN+" of "+lessonCount()+" lessons complete"+(state.best!==null?" · Best quiz "+state.best+"%":"");
